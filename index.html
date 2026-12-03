@@ -34,21 +34,32 @@
     <p class="sub">Frontend development, WordPress support, and web infrastructure.</p>
     <div class="actions"><a class="pill primary" href="#work">Explore my work</a><a class="text-link" href="#experience">View experience</a></div>
   </div>
-  <figure class="hero-art">
+  <figure class="hero-art" data-layer="frontend">
     <div class="scene" aria-hidden="true">
       <div class="scene-grid"></div>
       <span class="scene-corner corner-top"></span><span class="scene-corner corner-bottom"></span>
       <div class="stage">
         <div class="camera">
           <div class="assembly">
-            <div class="plate plate-base"><span></span></div>
-            <div class="plate plate-middle"><span></span></div>
-            <div class="plate plate-top"><span></span></div>
+            <div class="plate plate-base"><span></span><b>Infrastructure</b></div>
+            <div class="plate plate-middle"><span></span><b>WordPress</b></div>
+            <div class="plate plate-top"><span></span><b>Frontend</b></div>
           </div>
         </div>
       </div>
     </div>
-    <figcaption><button type="button" class="assembly-control" aria-pressed="false" hidden><span aria-hidden="true"></span> Explore the layers</button></figcaption>
+    <figcaption>
+      <div class="layer-controls" role="group" aria-label="Explore the web stack" hidden>
+        <button type="button" data-layer="frontend" aria-pressed="true">Frontend</button>
+        <button type="button" data-layer="wordpress" aria-pressed="false">WordPress</button>
+        <button type="button" data-layer="hosting" aria-pressed="false">Hosting</button>
+      </div>
+      <div class="layer-notes" role="status">
+        <p data-note="frontend">Responsive interfaces, interactions, and forms.</p>
+        <p data-note="wordpress" hidden>WooCommerce builds, site care, and performance.</p>
+        <p data-note="hosting" hidden>Deployments, web servers, DNS, and email.</p>
+      </div>
+    </figcaption>
   </figure>
 </section></div>
 <section class="proof" aria-label="Career highlights">
@@ -72,11 +83,11 @@
   <div class="projects">
     <article class="project" data-category="frontend">
       <div class="project-art studio" aria-hidden="true"><span class="wordmark">KAILASAM</span><b>कैलासम्</b></div>
-      <div class="project-body"><p class="eyebrow">Studio website</p><h3>Kailasam.dev</h3><p>Founded the studio and built its website with a four-step inquiry flow, phone validation, and transactional email.</p><p class="stack">Next.js · Tailwind CSS · GSAP · Resend</p><a class="text-link" href="https://www.kailasam.dev/">Visit Kailasam.dev</a></div>
+      <div class="project-body"><p class="eyebrow">Studio website &amp; inquiry flow</p><h3>Kailasam.dev</h3><p>Founded the studio and built its website with a four-step inquiry flow, phone validation, and transactional email.</p><p class="stack">Next.js · Tailwind CSS · GSAP · Resend</p><details><summary>What I built</summary><p>The inquiry flow takes visitors through four steps. It validates the phone number and sends the finished inquiry by email through Resend.</p></details><a class="text-link" href="https://www.kailasam.dev/">Visit Kailasam.dev</a></div>
     </article>
     <article class="project" data-category="frontend">
       <div class="project-art bakery" aria-hidden="true"><div class="booking-slip"><span>Cake Factory</span><i></i><i></i><b>Reserve a table</b></div></div>
-      <div class="project-body"><p class="eyebrow">Reservation flow</p><h3>Cake Factory by SRB</h3><p>Built a reservation flow with phone validation and Supabase-backed submissions. Deployed the site on Vercel.</p><p class="stack">Next.js · Supabase · Vercel</p><a class="text-link" href="https://cake-factory-by-srb.vercel.app/">Open project demo</a></div>
+      <div class="project-body"><p class="eyebrow">Reservation flow</p><h3>Cake Factory by SRB</h3><p>Built a reservation flow with phone validation and Supabase-backed submissions. Deployed the site on Vercel.</p><p class="stack">Next.js · Supabase · Vercel</p><details><summary>What I built</summary><p>The reservation form validates the guest’s phone number and saves the submission in Supabase. The site runs on Vercel.</p></details><a class="text-link" href="https://cake-factory-by-srb.vercel.app/">Open project demo</a></div>
     </article>
     <article class="project" data-category="wordpress">
       <div class="project-art store" aria-hidden="true"><span>FPV<span>parts</span>.in</span></div>

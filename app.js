@@ -20,9 +20,21 @@ filters.addEventListener('click', (event) => {
   status.textContent = `${visibleCount} ${visibleCount === 1 ? 'project' : 'projects'} shown`;
 });
 
-const assemblyControl = document.querySelector('.assembly-control');
-assemblyControl.hidden = false;
-assemblyControl.addEventListener('click', () => {
-  const expanded = assemblyControl.getAttribute('aria-pressed') === 'true';
-  assemblyControl.setAttribute('aria-pressed', String(!expanded));
+const heroArt = document.querySelector('.hero-art');
+const layerControls = heroArt.querySelector('.layer-controls');
+const layerButtons = layerControls.querySelectorAll('button');
+const layerNotes = heroArt.querySelectorAll('[data-note]');
+
+layerControls.hidden = false;
+layerControls.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-layer]');
+  if (!button || button.getAttribute('aria-pressed') === 'true') return;
+
+  heroArt.dataset.layer = button.dataset.layer;
+  for (const option of layerButtons) {
+    option.setAttribute('aria-pressed', String(option === button));
+  }
+  for (const note of layerNotes) {
+    note.hidden = note.dataset.note !== button.dataset.layer;
+  }
 });

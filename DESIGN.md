@@ -1,7 +1,7 @@
 # Karan Rana portfolio
 
-An exploded glass assembly represents work across frontend, WordPress, and hosting. A violet-black first scene gives way to warm editorial paper and a quiet career timeline.
+The hero turns three areas of engineering into an explorable stack. Select Frontend, WordPress, or Hosting to pull that layer forward and read its scope. The graphic uses CSS perspective and real depth transforms. The control works with keyboard and touch input, and GSAP adds a brief entrance and fine-pointer camera movement.
 
-The hero is three CSS plates in a perspective scene. Visitors can separate the plates with the Explore the layers control. GSAP settles the first frame and rotates the camera slightly in response to fine-pointer input. Project artwork reveals as it enters the viewport. Motion yields to reduced-motion preferences and data saver.
+Violet-black frames the interactive hero. Warm paper gives the project studies space, with artwork and text alternating sides on desktop. The career timeline and skills rows use short viewport-triggered reveals. Reduced motion keeps the scene static while preserving the controls and all content.
 
-The static site runs from HTML, CSS, and JavaScript. Manrope and the pinned GSAP runtime are local. Serve the public files from a static web server.
+The site uses static HTML, CSS, and JavaScript. Manrope and the pinned GSAP runtime are served locally.
