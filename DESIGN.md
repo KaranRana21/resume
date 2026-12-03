@@ -1,7 +1,5 @@
 # Karan Rana portfolio
 
-The hero is designed as an editorial cover. A single dark chrome ribbon emerges from a vermilion field. Oversized cream lettering anchors the lower left. The engineer’s introduction and project actions sit on an adjacent paper-colored strip. The mobile composition keeps the same artwork and reading order with a portrait crop and stacked actions.
+The hero centers on an abstract, iridescent torus knot rendered in WebGL. A procedural mesh and shader produce the reflective finish in real time. Users can drag the sculpture or rotate it with a keyboard-accessible button. Rendering stops once the sculpture settles or leaves the viewport. Reduced-motion preferences disable easing. A still image covers WebGL failures and data saver.
 
-GSAP gives the cover a brief entrance and gently shifts the artwork in response to a fine pointer. The hero remains fully usable with reduced motion or without JavaScript. Discipline links apply the existing project filters.
-
-The projects and experience retain their established alternating layouts and viewport reveals. Serve the HTML, CSS, and JavaScript from a static web server.
+The editorial layout keeps the name and project links on stable planes. The case studies and experience retain their established layouts and viewport reveals. Serve the site from a static web server.

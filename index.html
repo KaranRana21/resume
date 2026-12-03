@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 <script src="motion.js" type="module"></script>
+<script src="sculpture.js" type="module"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -34,6 +35,8 @@
       <source media="(max-width: 650px)" srcset="assets/hero-vermilion-small.webp">
       <img src="assets/hero-vermilion.webp" alt="" width="1440" height="960" fetchpriority="high">
     </picture>
+    <canvas class="sculpture" aria-hidden="true"></canvas>
+    <button class="sculpture-turn" type="button" hidden>Rotate sculpture</button>
     <h1 id="hero-title"><span>Karan</span><em>Rana.</em></h1>
   </div>
   <div class="hero-bottom">

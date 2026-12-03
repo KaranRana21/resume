@@ -1,0 +1,188 @@
+const canvas = document.querySelector('.sculpture');
+const stage = canvas.closest('.hero-stage');
+const rotate = stage.querySelector('.sculpture-turn');
+const preference = matchMedia('(prefers-reduced-motion: reduce)');
+
+try {
+  if (!navigator.connection?.saveData) startSculpture();
+} catch (error) {
+  console.warn('Using the still sculpture.', error);
+}
+
+function startSculpture() {
+  const gl = canvas.getContext('webgl', { alpha: true, antialias: true });
+  if (!gl) return;
+
+  const program = gl.createProgram();
+  attach(gl.VERTEX_SHADER, `
+    attribute vec3 position, normal;
+    attribute float ridge;
+    uniform vec2 angle;
+    uniform vec2 frame;
+    uniform vec2 offset;
+    varying vec3 n, v;
+    varying float grain;
+
+    vec3 turn(vec3 p) {
+      float cx = cos(angle.x), sx = sin(angle.x);
+      float cy = cos(angle.y), sy = sin(angle.y);
+      p = vec3(cy*p.x + sy*p.z, p.y, cy*p.z - sy*p.x);
+      return vec3(p.x, cx*p.y - sx*p.z, sx*p.y + cx*p.z);
+    }
+
+    void main() {
+      vec3 p = turn(position);
+      float w = 5.5 - p.z;
+      gl_Position = vec4(p.xy * frame + offset * w, w - 1.0, w);
+      n = turn(normal);
+      v = vec3(0.0, 0.0, 5.5) - p;
+      grain = ridge;
+    }
+  `);
+  attach(gl.FRAGMENT_SHADER, `
+    precision mediump float;
+    varying vec3 n, v;
+    varying float grain;
+
+    void main() {
+      vec3 N = normalize(n), V = normalize(v), R = reflect(-V, N);
+      float facing = max(dot(N,V),0.0);
+      float rim = pow(1.0-facing, 2.5);
+      float light = max(dot(N,normalize(vec3(-0.6,1.0,0.8))),0.0);
+      float key = pow(max(dot(R,normalize(vec3(-0.3,0.7,0.65))),0.0), 9.0);
+      float strip = pow(max(0.0,1.0-abs(R.y-R.x*0.48)), 14.0);
+      float ridges = 0.84 + 0.16*cos(grain*6.2831853);
+      vec3 hue = mix(vec3(0.31,0.12,0.92),vec3(0.38,0.91,1.0),smoothstep(-0.65,0.85,R.x));
+      vec3 color = (vec3(0.095,0.075,0.17) + hue*(light*0.46+rim*0.65))*ridges;
+      color += vec3(0.9,0.82,1.0)*key*0.92 + hue*strip*0.45;
+      gl_FragColor = vec4(color,1.0);
+    }
+  `);
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+
+  const { vertices, indices } = makeKnot();
+  const mesh = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, mesh);
+  gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+  for (const [name, size, offset] of [['position',3,0], ['normal',3,12], ['ridge',1,24]]) {
+    const index = gl.getAttribLocation(program, name);
+    gl.enableVertexAttribArray(index);
+    gl.vertexAttribPointer(index, size, gl.FLOAT, false, 28, offset);
+  }
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
+  gl.enable(gl.DEPTH_TEST);
+  gl.clearColor(0, 0, 0, 0);
+
+  const angle = gl.getUniformLocation(program, 'angle');
+  const frame = gl.getUniformLocation(program, 'frame');
+  const offset = gl.getUniformLocation(program, 'offset');
+  let pitch = -0.35, yaw = 0.35, aimPitch = pitch, aimYaw = yaw;
+  let pointer, raf, onscreen = true, lost = false;
+
+  function draw() {
+    raf = 0;
+    const ratio = Math.min(devicePixelRatio || 1, 1.5);
+    const width = Math.round(canvas.clientWidth * ratio);
+    const height = Math.round(canvas.clientHeight * ratio);
+    if (!width || !height || lost) return;
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+      gl.viewport(0, 0, width, height);
+    }
+    const mobile = width / ratio < 650;
+    const scale = mobile ? 1.45 : 2.25;
+    const ease = preference.matches ? 1 : 0.16;
+    pitch += (aimPitch - pitch) * ease;
+    yaw += (aimYaw - yaw) * ease;
+    gl.uniform2f(angle, pitch, yaw);
+    gl.uniform2f(frame, scale * height / width, scale);
+    gl.uniform2f(offset, mobile ? 0.02 : 0.37, mobile ? 0.25 : 0.03);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
+    if (Math.abs(pitch-aimPitch) + Math.abs(yaw-aimYaw) > 0.001) schedule();
+  }
+
+  function schedule() {
+    if (!raf && onscreen && !lost && !document.hidden) raf = requestAnimationFrame(draw);
+  }
+
+  draw();
+  stage.dataset.live = '';
+  rotate.hidden = false;
+  new ResizeObserver(schedule).observe(stage);
+  new IntersectionObserver(([entry]) => {
+    onscreen = entry.isIntersecting;
+    schedule();
+  }).observe(stage);
+  document.addEventListener('visibilitychange', schedule);
+  preference.addEventListener('change', schedule);
+
+  rotate.addEventListener('click', () => {
+    aimYaw += Math.PI / 3;
+    schedule();
+  });
+  canvas.addEventListener('pointerdown', (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, pitch: aimPitch, yaw: aimYaw };
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener('pointermove', (event) => {
+    if (!pointer || event.pointerId !== pointer.id) return;
+    aimYaw = pointer.yaw + (event.clientX - pointer.x) * 0.013;
+    aimPitch = pointer.pitch + (event.clientY - pointer.y) * 0.013;
+    schedule();
+  });
+  canvas.addEventListener('lostpointercapture', () => { pointer = undefined; });
+  canvas.addEventListener('webglcontextlost', () => {
+    lost = true;
+    delete stage.dataset.live;
+    rotate.hidden = true;
+  });
+
+  function attach(type, source) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
+    gl.attachShader(program, shader);
+    gl.deleteShader(shader);
+  }
+}
+
+function makeKnot() {
+  const rings = 256, sides = 36, tau = Math.PI * 2;
+  const vertices = [], indices = [];
+  const center = (t) => {
+    const radius = 1.02 + 0.47 * Math.cos(3*t);
+    return [radius * Math.cos(2*t), radius * Math.sin(2*t), 0.58 * Math.sin(3*t)];
+  };
+  const cross = (a,b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+  const unit = (v) => {
+    const length = Math.hypot(...v);
+    return v.map((x) => x / length);
+  };
+
+  for (let i = 0; i <= rings; i++) {
+    const t = tau * i / rings;
+    const p = center(t), before = center(t - 0.001), after = center(t + 0.001);
+    const tangent = unit(after.map((x,j) => x-before[j]));
+    const a = unit(cross(tangent,[0,0,1])), b = cross(tangent,a);
+
+    for (let j = 0; j <= sides; j++) {
+      const theta = tau * j / sides;
+      const c = Math.cos(theta), s = Math.sin(theta);
+      const twist = 0.9 + 0.1 * Math.sin(6*theta + 3*t);
+      const normal = unit(a.map((x,k) => x*c/0.29 + b[k]*s/0.23));
+      const position = p.map((x,k) => x + twist*(a[k]*0.29*c + b[k]*0.23*s));
+      vertices.push(...position,...normal,18*j/sides);
+      if (i === rings || j === sides) continue;
+      const start = i*(sides+1)+j, next = start+sides+1;
+      indices.push(start,next,start+1,start+1,next,next+1);
+    }
+  }
+  return { vertices: new Float32Array(vertices), indices: new Uint16Array(indices) };
+}

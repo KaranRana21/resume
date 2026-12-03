@@ -31,23 +31,4 @@ function startMotion() {
     return () => observer.disconnect();
   });
 
-  media.add('(min-width: 900px) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
-    const scene = document.querySelector('.hero-stage');
-    const artwork = scene.querySelector('img');
-    const x = gsap.quickTo(artwork, 'x', { duration: 0.65, ease: 'power3.out' });
-    const y = gsap.quickTo(artwork, 'y', { duration: 0.65, ease: 'power3.out' });
-    const center = () => { x(0); y(0); };
-    const move = (event) => {
-      const bounds = scene.getBoundingClientRect();
-      x(22 * ((event.clientX - bounds.left) / bounds.width - 0.5));
-      y(12 * ((event.clientY - bounds.top) / bounds.height - 0.5));
-    };
-
-    scene.addEventListener('pointermove', move);
-    scene.addEventListener('pointerleave', center);
-    return () => {
-      scene.removeEventListener('pointermove', move);
-      scene.removeEventListener('pointerleave', center);
-    };
-  });
 }
