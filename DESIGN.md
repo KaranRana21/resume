@@ -1,9 +1,7 @@
 # Karan Rana portfolio
 
-The hero turns three areas of engineering into an explorable stack. Select Frontend, WordPress, or Hosting to pull that layer forward and read its scope. The graphic uses CSS perspective and real depth transforms. The control works with keyboard and touch input, and GSAP adds a brief entrance and fine-pointer camera movement.
+The hero is designed as an editorial cover. A single dark chrome ribbon emerges from a vermilion field. Oversized cream lettering anchors the lower left. The engineer’s introduction and project actions sit on an adjacent paper-colored strip. The mobile composition keeps the same artwork and reading order with a portrait crop and stacked actions.
 
-Violet-black frames the interactive hero. Warm paper gives the project studies space, with artwork and text alternating sides on desktop. The career timeline and skills rows use short viewport-triggered reveals. Reduced motion keeps the scene static while preserving the controls and all content.
+GSAP gives the cover a brief entrance and gently shifts the artwork in response to a fine pointer. The hero remains fully usable with reduced motion or without JavaScript. Discipline links apply the existing project filters.
 
-The site uses static HTML, CSS, and JavaScript. Manrope and the pinned GSAP runtime are served locally.
-
-Drag the scene or use rotation buttons to inspect the assembly. The orbit wrapper handles direct manipulation and keeps pointer parallax on a separate camera layer. Each skill selection links to its project category.
+The projects and experience retain their established alternating layouts and viewport reveals. Serve the HTML, CSS, and JavaScript from a static web server.
