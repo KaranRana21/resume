@@ -27,7 +27,7 @@ function startMotion() {
       });
     }), { threshold: 0.2 });
 
-    for (const art of document.querySelectorAll('.project-art, .timeline li, .skills > div')) observer.observe(art);
+    for (const item of document.querySelectorAll('.metrics dd, .project-art, .timeline li, .skills > div, .contact h2')) observer.observe(item);
     return () => observer.disconnect();
   });
 
