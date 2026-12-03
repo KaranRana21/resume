@@ -39,16 +39,23 @@
       <div class="scene-grid"></div>
       <span class="scene-corner corner-top"></span><span class="scene-corner corner-bottom"></span>
       <div class="stage">
-        <div class="camera">
-          <div class="assembly">
-            <div class="plate plate-base"><span></span><b>Infrastructure</b></div>
-            <div class="plate plate-middle"><span></span><b>WordPress</b></div>
-            <div class="plate plate-top"><span></span><b>Frontend</b></div>
+        <div class="orbit">
+          <div class="camera">
+            <div class="assembly">
+              <div class="plate plate-base"><span></span><b>Infrastructure</b></div>
+              <div class="plate plate-middle"><span></span><b>WordPress</b></div>
+              <div class="plate plate-top"><span></span><b>Frontend</b></div>
+            </div>
           </div>
         </div>
       </div>
     </div>
     <figcaption>
+      <div class="orbit-controls" role="group" aria-label="Rotate the 3D stack" hidden>
+        <button type="button" data-turn="-1" aria-label="Rotate left"><span aria-hidden="true">↶</span></button>
+        <button type="button" data-turn="0">Reset view</button>
+        <button type="button" data-turn="1" aria-label="Rotate right"><span aria-hidden="true">↷</span></button>
+      </div>
       <div class="layer-controls" role="group" aria-label="Explore the web stack" hidden>
         <button type="button" data-layer="frontend" aria-pressed="true">Frontend</button>
         <button type="button" data-layer="wordpress" aria-pressed="false">WordPress</button>
@@ -59,6 +66,7 @@
         <p data-note="wordpress" hidden>WooCommerce builds, site care, and performance.</p>
         <p data-note="hosting" hidden>Deployments, web servers, DNS, and email.</p>
       </div>
+      <a class="layer-work" href="#work" hidden>View frontend projects</a>
     </figcaption>
   </figure>
 </section></div>

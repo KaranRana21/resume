@@ -38,6 +38,7 @@ function startMotion() {
     const y = gsap.quickTo(camera, 'rotationX', { duration: 0.65, ease: 'power3.out' });
     const center = () => { x(0); y(0); };
     const move = (event) => {
+      if (scene.classList.contains('is-dragging')) return center();
       const bounds = scene.getBoundingClientRect();
       x(22 * ((event.clientX - bounds.left) / bounds.width - 0.5));
       y(-16 * ((event.clientY - bounds.top) / bounds.height - 0.5));
