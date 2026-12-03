@@ -15,7 +15,7 @@ function startMotion() {
     if (window.scrollY < 100 && !location.hash) {
       gsap.timeline({ defaults: { ease: 'power3.out' } })
         .from('#hero-title > *', { y: 15, opacity: 0.75, stagger: 0.08, duration: 0.75, clearProps: 'transform,opacity' })
-        .from('.scene-frame', { scale: 0.97, opacity: 0.25, duration: 0.85, clearProps: 'transform,opacity' }, 0.16);
+        .from('.stage', { scale: 0.92, opacity: 0.55, duration: 1.05, clearProps: 'transform,opacity' }, 0.12);
     }
 
     const observer = new IntersectionObserver(context.add('enterProjects', (entries) => {
@@ -33,15 +33,14 @@ function startMotion() {
 
   media.add('(min-width: 900px) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
     const scene = document.querySelector('.scene');
-    const image = scene.querySelector('img');
-    gsap.set(image, { scale: 1.075 });
-    const x = gsap.quickTo(image, 'x', { duration: 0.65, ease: 'power3.out' });
-    const y = gsap.quickTo(image, 'y', { duration: 0.65, ease: 'power3.out' });
+    const camera = scene.querySelector('.camera');
+    const x = gsap.quickTo(camera, 'rotationY', { duration: 0.65, ease: 'power3.out' });
+    const y = gsap.quickTo(camera, 'rotationX', { duration: 0.65, ease: 'power3.out' });
     const center = () => { x(0); y(0); };
     const move = (event) => {
       const bounds = scene.getBoundingClientRect();
       x(22 * ((event.clientX - bounds.left) / bounds.width - 0.5));
-      y(14 * ((event.clientY - bounds.top) / bounds.height - 0.5));
+      y(-16 * ((event.clientY - bounds.top) / bounds.height - 0.5));
     };
 
     scene.addEventListener('pointermove', move);

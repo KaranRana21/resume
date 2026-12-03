@@ -19,3 +19,10 @@ filters.addEventListener('click', (event) => {
   }
   status.textContent = `${visibleCount} ${visibleCount === 1 ? 'project' : 'projects'} shown`;
 });
+
+const assemblyControl = document.querySelector('.assembly-control');
+assemblyControl.hidden = false;
+assemblyControl.addEventListener('click', () => {
+  const expanded = assemblyControl.getAttribute('aria-pressed') === 'true';
+  assemblyControl.setAttribute('aria-pressed', String(!expanded));
+});
