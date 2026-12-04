@@ -1,5 +1,5 @@
 # Karan Rana portfolio
 
-The hero centers on an abstract, iridescent torus knot rendered in WebGL. A procedural mesh and shader produce the reflective finish in real time. Users can drag the sculpture or rotate it with a keyboard-accessible button. Rendering stops once the sculpture settles or leaves the viewport. Reduced-motion preferences disable easing. A still image covers WebGL failures and data saver.
+The portfolio is a single dark installation. A fixed WebGL sculpture shares the screen with a scrollable editorial index. The geometry stretches and its shader changes color at each chapter. Drag and keyboard rotation remain available between chapters.
 
-The editorial layout keeps the name and project links on stable planes. Case studies use perspective artwork with a distinct palette for each project. Dark career and contact sections echo the hero’s lighting, and existing GSAP reveals carry through the metrics, projects, experience, and skills. Serve the site from a static web server.
+Project summaries open in place. Work, experience, skills, and contact use native anchors and ordinary document scrolling. The mobile composition places the scene above the introduction and gives the chapter text an opaque reading surface. Reduced motion disables scroll-driven rotation and easing. The sculpture has a still fallback for unavailable WebGL and data saver.

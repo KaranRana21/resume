@@ -20,12 +20,3 @@ function filterProjects(category) {
   }
   status.textContent = `${visibleCount} ${visibleCount === 1 ? 'project' : 'projects'} shown`;
 }
-
-document.querySelector('.hero-actions .primary').addEventListener('click', () => filterProjects('all'));
-
-const disciplines = document.querySelector('.hero-disciplines');
-disciplines.hidden = false;
-disciplines.addEventListener('click', (event) => {
-  const link = event.target.closest('a[data-project-category]');
-  if (link) filterProjects(link.dataset.projectCategory);
-});

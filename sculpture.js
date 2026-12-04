@@ -20,6 +20,7 @@ function startSculpture() {
     uniform vec2 angle;
     uniform vec2 frame;
     uniform vec2 offset;
+    uniform float shape;
     varying vec3 n, v;
     varying float grain;
 
@@ -31,7 +32,7 @@ function startSculpture() {
     }
 
     void main() {
-      vec3 p = turn(position);
+      vec3 p = turn(position * vec3(1.0 + shape * 0.25, 1.0 - shape * 0.2, 1.0));
       float w = 5.5 - p.z;
       gl_Position = vec4(p.xy * frame + offset * w, w - 1.0, w);
       n = turn(normal);
@@ -43,6 +44,7 @@ function startSculpture() {
     precision mediump float;
     varying vec3 n, v;
     varying float grain;
+    uniform float tint;
 
     void main() {
       vec3 N = normalize(n), V = normalize(v), R = reflect(-V, N);
@@ -53,6 +55,7 @@ function startSculpture() {
       float strip = pow(max(0.0,1.0-abs(R.y-R.x*0.48)), 14.0);
       float ridges = 0.84 + 0.16*cos(grain*6.2831853);
       vec3 hue = mix(vec3(0.31,0.12,0.92),vec3(0.38,0.91,1.0),smoothstep(-0.65,0.85,R.x));
+      hue = mix(hue, hue.gbr, tint);
       vec3 color = (vec3(0.095,0.075,0.17) + hue*(light*0.46+rim*0.65))*ridges;
       color += vec3(0.9,0.82,1.0)*key*0.92 + hue*strip*0.45;
       gl_FragColor = vec4(color,1.0);
@@ -79,7 +82,31 @@ function startSculpture() {
   const angle = gl.getUniformLocation(program, 'angle');
   const frame = gl.getUniformLocation(program, 'frame');
   const offset = gl.getUniformLocation(program, 'offset');
+  const shape = gl.getUniformLocation(program, 'shape');
+  const tint = gl.getUniformLocation(program, 'tint');
+  const chapters = [...document.querySelectorAll('[data-scene]')];
+  const poses = [[0,0,0], [0.65,0.3,0.2], [1.5,0.65,0.85], [2.3,-0.3,0.45], [3.2,0.45,0.2], [4.2,-0.15,0.72]];
   let pitch = -0.35, yaw = 0.35, aimPitch = pitch, aimYaw = yaw;
+  let chapter = -1, material = 0, form = 0, targetMaterial = 0, targetForm = 0;
+
+  function syncChapter() {
+    let index = 0;
+    for (let i = 1; i < chapters.length; i++) {
+      if (chapters[i].getBoundingClientRect().top > innerHeight * 0.52) break;
+      index = i;
+    }
+    if (index === chapter) return;
+    chapter = index;
+    const [turn, distortion, color] = poses[index];
+    if (!preference.matches) {
+      aimYaw += Math.atan2(Math.sin(turn - aimYaw), Math.cos(turn - aimYaw));
+      aimPitch = -0.35 + distortion * 0.6;
+    }
+    targetForm = distortion;
+    targetMaterial = color;
+    stage.dataset.chapter = chapters[index].dataset.scene;
+    schedule();
+  }
   let pointer, raf, onscreen = true, lost = false;
 
   function draw() {
@@ -94,16 +121,20 @@ function startSculpture() {
       gl.viewport(0, 0, width, height);
     }
     const mobile = width / ratio < 650;
-    const scale = mobile ? 1.45 : 2.25;
+    const scale = mobile ? 2.0 : 2.8;
     const ease = preference.matches ? 1 : 0.16;
     pitch += (aimPitch - pitch) * ease;
     yaw += (aimYaw - yaw) * ease;
+    material += (targetMaterial - material) * ease;
+    form += (targetForm - form) * ease;
+    gl.uniform1f(tint, material);
+    gl.uniform1f(shape, form);
     gl.uniform2f(angle, pitch, yaw);
     gl.uniform2f(frame, scale * height / width, scale);
-    gl.uniform2f(offset, mobile ? 0.02 : 0.37, mobile ? 0.25 : 0.03);
+    gl.uniform2f(offset, 0, mobile ? 0.18 : 0.03);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
-    if (Math.abs(pitch-aimPitch) + Math.abs(yaw-aimYaw) > 0.001) schedule();
+    if (Math.abs(pitch-aimPitch) + Math.abs(yaw-aimYaw) + Math.abs(material-targetMaterial) + Math.abs(form-targetForm) > 0.001) schedule();
   }
 
   function schedule() {
@@ -113,6 +144,9 @@ function startSculpture() {
   draw();
   stage.dataset.live = '';
   rotate.hidden = false;
+  syncChapter();
+  document.addEventListener('scroll', syncChapter, { passive: true });
+  window.addEventListener('resize', syncChapter);
   new ResizeObserver(schedule).observe(stage);
   new IntersectionObserver(([entry]) => {
     onscreen = entry.isIntersecting;
