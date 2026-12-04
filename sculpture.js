@@ -68,6 +68,9 @@ function startSculpture() {
     if (!scrollFrame) scrollFrame = requestAnimationFrame(syncChapter);
   }
 
+  let pulseStart = -Infinity;
+  let pulseTone = 0;
+
   function draw() {
     raf = 0;
     const ratio = Math.min(devicePixelRatio || 1, 1.5);
@@ -85,8 +88,15 @@ function startSculpture() {
     yaw += (aimYaw - yaw) * ease;
     material += (targetMaterial - material) * ease;
     form += (targetForm - form) * ease;
-    renderer({ width, height, mobile, scale, pitch, yaw, material, form, xray });
-    if (Math.abs(pitch-aimPitch) + Math.abs(yaw-aimYaw) + Math.abs(material-targetMaterial) + Math.abs(form-targetForm) > 0.001) schedule();
+    const elapsed = (performance.now() - pulseStart) / 1000;
+    const pulse = preference.matches || elapsed >= 1.25 ? 0 :
+      Math.min(1, elapsed * 24) * Math.exp(-elapsed * 3.6);
+    renderer({
+      width, height, mobile, scale: scale * (1 + pulse * 0.09), pitch, yaw,
+      material: material + pulse * (0.1 + pulseTone * 0.075),
+      form: form + pulse * 0.32, xray,
+    });
+    if ((!preference.matches && elapsed < 1.25) || Math.abs(pitch-aimPitch) + Math.abs(yaw-aimYaw) + Math.abs(material-targetMaterial) + Math.abs(form-targetForm) > 0.001) schedule();
   }
 
   function schedule() {
@@ -96,6 +106,12 @@ function startSculpture() {
   draw();
   stage.dataset.live = projected ? 'projected' : 'webgl';
   controls.hidden = false;
+  installInstrument((note) => {
+    if (lost) return;
+    pulseTone = note;
+    pulseStart = performance.now();
+    schedule();
+  });
   measure();
   document.addEventListener('scroll', requestChapter, { passive: true });
   const resize = new ResizeObserver(measure);
@@ -140,6 +156,86 @@ function startSculpture() {
     controls.hidden = true;
   });
 
+}
+
+function installInstrument(onNote) {
+  const instrument = controls.querySelector('.sculpture-instrument');
+  const status = instrument.querySelector('.instrument-status');
+  const AudioPlayer = window.AudioContext || window.webkitAudioContext;
+  const notes = [146.83, 174.61, 220, 261.63];
+  let audio, voice, request = 0;
+
+  instrument.hidden = false;
+  instrument.addEventListener('click', async (event) => {
+    const key = event.target.closest('button[data-note]');
+    if (!key) return;
+
+    const note = Number(key.dataset.note);
+    onNote(note);
+    if (!AudioPlayer) {
+      status.textContent = 'Audio unavailable. Playing a visual pulse.';
+      return;
+    }
+
+    const currentRequest = ++request;
+    try {
+      audio ??= new AudioPlayer();
+      if (audio.state !== 'running') await audio.resume();
+      if (currentRequest !== request || !instrument.open) return;
+      stopNote();
+
+      const now = audio.currentTime;
+      const gain = audio.createGain();
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.14, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 1.18);
+      gain.connect(audio.destination);
+
+      const base = audio.createOscillator();
+      base.type = 'sine';
+      base.frequency.value = notes[note];
+      base.connect(gain);
+      const overtone = audio.createOscillator();
+      const overtoneGain = audio.createGain();
+      overtone.type = 'sine';
+      overtone.frequency.value = notes[note] * 2.01;
+      overtoneGain.gain.value = 0.22;
+      overtone.connect(overtoneGain).connect(gain);
+
+      const current = { gain, base, overtone, overtoneGain };
+      voice = current;
+      base.addEventListener('ended', () => {
+        base.disconnect();
+        overtone.disconnect();
+        overtoneGain.disconnect();
+        gain.disconnect();
+        if (voice === current) voice = undefined;
+      }, { once: true });
+      for (const oscillator of [base, overtone]) {
+        oscillator.start(now);
+        oscillator.stop(now + 1.2);
+      }
+      status.textContent = '';
+    } catch {
+      status.textContent = 'Audio unavailable. Playing a visual pulse.';
+    }
+  });
+
+  instrument.addEventListener('toggle', () => {
+    if (instrument.open) return;
+    request++;
+    stopNote();
+  });
+
+  function stopNote() {
+    if (!voice) return;
+    const { gain, base, overtone } = voice;
+    voice = undefined;
+    const now = audio.currentTime;
+    gain.gain.setTargetAtTime(0, now, 0.018);
+    base.stop(now + 0.07);
+    overtone.stop(now + 0.07);
+  }
 }
 
 function createWebGLRenderer() {

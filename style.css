@@ -131,3 +131,14 @@ details p { margin-top: .5rem; }
   .scene-field { inset: 0 0 auto; height: 52svh; }
   .scene-controls { bottom: auto; top: .7rem; right: 4%; }
 }
+
+.sculpture-instrument { position: relative; }
+.sculpture-instrument summary { list-style: none; min-height: 44px; display: flex; align-items: center; padding: .45rem .75rem; background: #151025; border: 1px solid var(--field); color: var(--field); font-size: .875rem; }
+.sculpture-instrument summary:hover, .sculpture-instrument[open] summary { background: var(--field); color: #161025; }
+.instrument-keys { position: absolute; bottom: calc(100% + .45rem); right: 0; display: grid; grid-template-columns: repeat(4,44px); padding: .35rem; gap: .3rem; background: #151025; border: 1px solid var(--line); }
+.instrument-keys button { padding-inline: 0; }
+.instrument-keys button:active { background: var(--field); color: #161025; }
+@media (max-width: 720px) {
+  .scene-controls { left: 4%; }
+  .instrument-keys { top: calc(100% + .45rem); bottom: auto; }
+}

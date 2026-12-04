@@ -7,3 +7,5 @@ Project summaries open in place. Work, experience, skills, and contact use nativ
 Scroll interpolates the camera, axial mesh twist, and spectral lighting between chapter poses. Drag rotation composes with the scroll pose. A CSS orbital field follows the chapter palette and remains visible in the still fallback.
 
 X-ray draws translucent wire edges from the live mesh. When WebGL cannot start, a Canvas 2D projection keeps the wireframe, chapter morphs, and rotation available. Reset restores the current chapter pose.
+
+The sculpture doubles as a four-note instrument. Each explicitly played note generates a short synthesized tone and a synchronized mesh pulse. Reduced motion suppresses the pulse.
