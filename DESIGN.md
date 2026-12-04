@@ -8,4 +8,4 @@ Scroll interpolates the camera, axial mesh twist, and spectral lighting between 
 
 X-ray draws translucent wire edges from the live mesh. When WebGL cannot start, a Canvas 2D projection keeps the wireframe, chapter morphs, and rotation available. Reset restores the current chapter pose.
 
-The sculpture doubles as a four-note instrument. Each explicitly played note generates a short synthesized tone and a synchronized mesh pulse. Reduced motion suppresses the pulse.
+Disperse separates the sculpture at 16 mesh seams in both WebGL and Canvas 2D, while scroll and rotation keep working. Reassemble restores the continuous mesh. Reduced motion switches states immediately.

@@ -4,6 +4,7 @@ const controls = stage.querySelector('.sculpture-tools');
 const rotate = controls.querySelector('.sculpture-turn');
 const meshToggle = controls.querySelector('.sculpture-mesh');
 const reset = controls.querySelector('.sculpture-reset');
+const disperse = controls.querySelector('.sculpture-fragment');
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
 
 try {
@@ -68,8 +69,7 @@ function startSculpture() {
     if (!scrollFrame) scrollFrame = requestAnimationFrame(syncChapter);
   }
 
-  let pulseStart = -Infinity;
-  let pulseTone = 0;
+  let separation = 0, targetSeparation = 0;
 
   function draw() {
     raf = 0;
@@ -88,15 +88,14 @@ function startSculpture() {
     yaw += (aimYaw - yaw) * ease;
     material += (targetMaterial - material) * ease;
     form += (targetForm - form) * ease;
-    const elapsed = (performance.now() - pulseStart) / 1000;
-    const pulse = preference.matches || elapsed >= 1.25 ? 0 :
-      Math.min(1, elapsed * 24) * Math.exp(-elapsed * 3.6);
+    separation += (targetSeparation - separation) * ease;
+    if (Math.abs(targetSeparation - separation) < 0.002) separation = targetSeparation;
     renderer({
-      width, height, mobile, scale: scale * (1 + pulse * 0.09), pitch, yaw,
-      material: material + pulse * (0.1 + pulseTone * 0.075),
-      form: form + pulse * 0.32, xray,
+      width, height, mobile, scale: scale * (1 - separation * 0.18),
+      pitch, yaw, material, form, xray, separation,
     });
-    if ((!preference.matches && elapsed < 1.25) || Math.abs(pitch-aimPitch) + Math.abs(yaw-aimYaw) + Math.abs(material-targetMaterial) + Math.abs(form-targetForm) > 0.001) schedule();
+    if (separation !== targetSeparation || Math.abs(pitch-aimPitch) + Math.abs(yaw-aimYaw) +
+        Math.abs(material-targetMaterial) + Math.abs(form-targetForm) > 0.001) schedule();
   }
 
   function schedule() {
@@ -106,12 +105,6 @@ function startSculpture() {
   draw();
   stage.dataset.live = projected ? 'projected' : 'webgl';
   controls.hidden = false;
-  installInstrument((note) => {
-    if (lost) return;
-    pulseTone = note;
-    pulseStart = performance.now();
-    schedule();
-  });
   measure();
   document.addEventListener('scroll', requestChapter, { passive: true });
   const resize = new ResizeObserver(measure);
@@ -131,6 +124,13 @@ function startSculpture() {
   meshToggle.addEventListener('click', () => {
     xray = !xray;
     meshToggle.setAttribute('aria-pressed', String(xray));
+    schedule();
+  });
+  disperse.addEventListener('click', () => {
+    targetSeparation = targetSeparation ? 0 : 1;
+    disperse.setAttribute('aria-pressed', String(targetSeparation === 1));
+    disperse.textContent = targetSeparation ? 'Reassemble' : 'Disperse';
+    stage.toggleAttribute('data-dispersed', targetSeparation === 1);
     schedule();
   });
   reset.addEventListener('click', () => {
@@ -158,86 +158,6 @@ function startSculpture() {
 
 }
 
-function installInstrument(onNote) {
-  const instrument = controls.querySelector('.sculpture-instrument');
-  const status = instrument.querySelector('.instrument-status');
-  const AudioPlayer = window.AudioContext || window.webkitAudioContext;
-  const notes = [146.83, 174.61, 220, 261.63];
-  let audio, voice, request = 0;
-
-  instrument.hidden = false;
-  instrument.addEventListener('click', async (event) => {
-    const key = event.target.closest('button[data-note]');
-    if (!key) return;
-
-    const note = Number(key.dataset.note);
-    onNote(note);
-    if (!AudioPlayer) {
-      status.textContent = 'Audio unavailable. Playing a visual pulse.';
-      return;
-    }
-
-    const currentRequest = ++request;
-    try {
-      audio ??= new AudioPlayer();
-      if (audio.state !== 'running') await audio.resume();
-      if (currentRequest !== request || !instrument.open) return;
-      stopNote();
-
-      const now = audio.currentTime;
-      const gain = audio.createGain();
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.14, now + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 1.18);
-      gain.connect(audio.destination);
-
-      const base = audio.createOscillator();
-      base.type = 'sine';
-      base.frequency.value = notes[note];
-      base.connect(gain);
-      const overtone = audio.createOscillator();
-      const overtoneGain = audio.createGain();
-      overtone.type = 'sine';
-      overtone.frequency.value = notes[note] * 2.01;
-      overtoneGain.gain.value = 0.22;
-      overtone.connect(overtoneGain).connect(gain);
-
-      const current = { gain, base, overtone, overtoneGain };
-      voice = current;
-      base.addEventListener('ended', () => {
-        base.disconnect();
-        overtone.disconnect();
-        overtoneGain.disconnect();
-        gain.disconnect();
-        if (voice === current) voice = undefined;
-      }, { once: true });
-      for (const oscillator of [base, overtone]) {
-        oscillator.start(now);
-        oscillator.stop(now + 1.2);
-      }
-      status.textContent = '';
-    } catch {
-      status.textContent = 'Audio unavailable. Playing a visual pulse.';
-    }
-  });
-
-  instrument.addEventListener('toggle', () => {
-    if (instrument.open) return;
-    request++;
-    stopNote();
-  });
-
-  function stopNote() {
-    if (!voice) return;
-    const { gain, base, overtone } = voice;
-    voice = undefined;
-    const now = audio.currentTime;
-    gain.gain.setTargetAtTime(0, now, 0.018);
-    base.stop(now + 0.07);
-    overtone.stop(now + 0.07);
-  }
-}
-
 function createWebGLRenderer() {
   const gl = canvas.getContext('webgl', { alpha: true, antialias: true });
   if (!gl) return null;
@@ -246,6 +166,8 @@ function createWebGLRenderer() {
   attach(gl.VERTEX_SHADER, `
     attribute vec3 position, normal;
     attribute float ridge;
+    attribute vec3 fragmentDirection;
+    uniform float separation;
     uniform vec2 angle;
     uniform vec2 frame;
     uniform vec2 offset;
@@ -267,7 +189,7 @@ function createWebGLRenderer() {
                         st * position.x + ct * position.z);
       warped.x *= 1.0 + shape * 0.17;
       warped.y *= 1.0 - shape * 0.12;
-      vec3 p = turn(warped);
+      vec3 p = turn(warped + fragmentDirection * separation);
       float w = 5.5 - p.z;
       gl_Position = vec4(p.xy * frame + offset * w, w - 1.0, w);
       vec3 surfaceNormal = vec3(ct * normal.x - st * normal.z, normal.y,
@@ -309,21 +231,21 @@ function createWebGLRenderer() {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
 
-  const { vertices, indices, wires } = makeKnot();
+  const { vertices, indices, wires, pieces, pieceWires } = makeKnot();
   const mesh = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, mesh);
   gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
-  for (const [name, size, offset] of [['position',3,0], ['normal',3,12], ['ridge',1,24]]) {
+  for (const [name, size, offset] of [['position',3,0], ['normal',3,12], ['ridge',1,24], ['fragmentDirection',3,28]]) {
     const index = gl.getAttribLocation(program, name);
     gl.enableVertexAttribArray(index);
-    gl.vertexAttribPointer(index, size, gl.FLOAT, false, 28, offset);
+    gl.vertexAttribPointer(index, size, gl.FLOAT, false, 40, offset);
   }
-  const solidElements = gl.createBuffer();
-  const wireElements = gl.createBuffer();
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, solidElements);
-  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, wireElements);
-  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, wires, gl.STATIC_DRAW);
+  const drawModes = [indices, wires, pieces, pieceWires].map((edges) => {
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, edges, gl.STATIC_DRAW);
+    return { buffer, count: edges.length };
+  });
   gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   gl.enable(gl.DEPTH_TEST);
   gl.clearColor(0, 0, 0, 0);
@@ -334,10 +256,12 @@ function createWebGLRenderer() {
   const shape = gl.getUniformLocation(program, 'shape');
   const tint = gl.getUniformLocation(program, 'tint');
   const renderMode = gl.getUniformLocation(program, 'xray');
-  return ({ width, height, mobile, scale, pitch, yaw, material, form, xray }) => {
+  const separationUniform = gl.getUniformLocation(program, 'separation');
+  return ({ width, height, mobile, scale, pitch, yaw, material, form, xray, separation }) => {
     gl.viewport(0, 0, width, height);
     gl.uniform1f(tint, material);
     gl.uniform1f(shape, form);
+    gl.uniform1f(separationUniform, separation);
     gl.uniform2f(angle, pitch, yaw);
     gl.uniform2f(frame, scale * height / width, scale);
     gl.uniform2f(offset, 0, mobile ? 0.18 : 0.03);
@@ -350,8 +274,9 @@ function createWebGLRenderer() {
       gl.disable(gl.BLEND);
     }
     gl.uniform1i(renderMode, Number(xray));
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, xray ? wireElements : solidElements);
-    gl.drawElements(xray ? gl.LINES : gl.TRIANGLES, xray ? wires.length : indices.length, gl.UNSIGNED_SHORT, 0);
+    const mode = drawModes[(separation > 0 ? 2 : 0) + Number(xray)];
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mode.buffer);
+    gl.drawElements(xray ? gl.LINES : gl.TRIANGLES, mode.count, gl.UNSIGNED_SHORT, 0);
   };
 
   function attach(type, source) {
@@ -367,17 +292,18 @@ function createWebGLRenderer() {
 function createProjectedRenderer() {
   const context = canvas.getContext('2d');
   if (!context) return null;
-  const { vertices, wires } = makeKnot();
-  const points = new Float32Array(vertices.length / 7 * 2);
+  const { vertices, wires, pieceWires } = makeKnot();
+  const points = new Float32Array(vertices.length / 10 * 2);
 
-  return ({ width, height, mobile, scale, pitch, yaw, material, form }) => {
+  return ({ width, height, mobile, scale, pitch, yaw, material, form, separation }) => {
     const cx = Math.cos(pitch), sx = Math.sin(pitch), cy = Math.cos(yaw), sy = Math.sin(yaw);
-    for (let i = 0; i < vertices.length / 7; i++) {
-      const x = vertices[i * 7], y = vertices[i * 7 + 1], z = vertices[i * 7 + 2];
+    for (let i = 0; i < vertices.length / 10; i++) {
+      const offset = i * 10;
+      const x = vertices[offset], y = vertices[offset + 1], z = vertices[offset + 2];
       const twist = y * form * 1.65;
-      const tx = (Math.cos(twist) * x - Math.sin(twist) * z) * (1 + form * 0.17);
-      const ty = y * (1 - form * 0.12);
-      const tz = Math.sin(twist) * x + Math.cos(twist) * z;
+      const tx = (Math.cos(twist) * x - Math.sin(twist) * z) * (1 + form * 0.17) + vertices[offset + 7] * separation;
+      const ty = y * (1 - form * 0.12) + vertices[offset + 8] * separation;
+      const tz = Math.sin(twist) * x + Math.cos(twist) * z + vertices[offset + 9] * separation;
       const rx = cy * tx + sy * tz;
       const rz = cy * tz - sy * tx;
       const depth = 5.5 - (sx * ty + cx * rz);
@@ -393,8 +319,9 @@ function createProjectedRenderer() {
     context.strokeStyle = shimmer;
     context.lineWidth = Math.max(0.7, Math.min(1.1, width / 750));
     context.beginPath();
-    for (let i = 0; i < wires.length; i += 2) {
-      const a = wires[i] * 2, b = wires[i + 1] * 2;
+    const edges = separation > 0 ? pieceWires : wires;
+    for (let i = 0; i < edges.length; i += 2) {
+      const a = edges[i] * 2, b = edges[i + 1] * 2;
       context.moveTo(points[a], points[a + 1]);
       context.lineTo(points[b], points[b + 1]);
     }
@@ -404,7 +331,8 @@ function createProjectedRenderer() {
 
 function makeKnot() {
   const rings = 256, sides = 36, tau = Math.PI * 2;
-  const vertices = [], indices = [], wires = [];
+  const vertices = [], indices = [], wires = [], pieces = [], pieceWires = [];
+  const fragmentLength = 16;
   const center = (t) => {
     const radius = 1.02 + 0.47 * Math.cos(3*t);
     return [radius * Math.cos(2*t), radius * Math.sin(2*t), 0.58 * Math.sin(3*t)];
@@ -417,6 +345,10 @@ function makeKnot() {
 
   for (let i = 0; i <= rings; i++) {
     const t = tau * i / rings;
+    const fragment = Math.floor((i % rings) / fragmentLength);
+    const centerOfFragment = center(tau * (fragment + 0.5) * fragmentLength / rings);
+    const direction = unit(centerOfFragment).map((axis) => axis * (0.42 + 0.14 * Math.sin(fragment * 2.4)));
+    const cut = (i + 1) % fragmentLength === 0;
     const p = center(t), before = center(t - 0.001), after = center(t + 0.001);
     const tangent = unit(after.map((x,j) => x-before[j]));
     const a = unit(cross(tangent,[0,0,1])), b = cross(tangent,a);
@@ -427,13 +359,18 @@ function makeKnot() {
       const twist = 0.9 + 0.1 * Math.sin(6*theta + 3*t);
       const normal = unit(a.map((x,k) => x*c/0.29 + b[k]*s/0.23));
       const position = p.map((x,k) => x + twist*(a[k]*0.29*c + b[k]*0.23*s));
-      vertices.push(...position,...normal,18*j/sides);
+      vertices.push(...position,...normal,18*j/sides,...direction);
       if (i === rings || j === sides) continue;
       const start = i*(sides+1)+j, next = start+sides+1;
       indices.push(start,next,start+1,start+1,next,next+1);
-      if (j % 2 === 0) wires.push(start,next);
+      if (!cut) pieces.push(start,next,start+1,start+1,next,next+1);
+      if (j % 2 === 0) {
+        wires.push(start,next);
+        if (!cut) pieceWires.push(start,next);
+      }
       if (i % 4 === 0) wires.push(start,start+1);
+      if (i % 4 === 0 || cut) pieceWires.push(start,start+1);
     }
   }
-  return { vertices: new Float32Array(vertices), indices: new Uint16Array(indices), wires: new Uint16Array(wires) };
+  return { vertices: new Float32Array(vertices), indices: new Uint16Array(indices), wires: new Uint16Array(wires), pieces: new Uint16Array(pieces), pieceWires: new Uint16Array(pieceWires) };
 }
