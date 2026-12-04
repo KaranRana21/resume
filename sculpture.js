@@ -32,10 +32,20 @@ function startSculpture() {
     }
 
     void main() {
-      vec3 p = turn(position * vec3(1.0 + shape * 0.25, 1.0 - shape * 0.2, 1.0));
+      float twist = position.y * shape * 1.65;
+      float ct = cos(twist), st = sin(twist);
+      vec3 warped = vec3(ct * position.x - st * position.z, position.y,
+                        st * position.x + ct * position.z);
+      warped.x *= 1.0 + shape * 0.17;
+      warped.y *= 1.0 - shape * 0.12;
+      vec3 p = turn(warped);
       float w = 5.5 - p.z;
       gl_Position = vec4(p.xy * frame + offset * w, w - 1.0, w);
-      n = turn(normal);
+      vec3 surfaceNormal = vec3(ct * normal.x - st * normal.z, normal.y,
+                               st * normal.x + ct * normal.z);
+      surfaceNormal.y -= shape * 1.65 *
+                         (surfaceNormal.z * warped.x - surfaceNormal.x * warped.z);
+      n = turn(surfaceNormal);
       v = vec3(0.0, 0.0, 5.5) - p;
       grain = ridge;
     }
@@ -55,7 +65,9 @@ function startSculpture() {
       float strip = pow(max(0.0,1.0-abs(R.y-R.x*0.48)), 14.0);
       float ridges = 0.84 + 0.16*cos(grain*6.2831853);
       vec3 hue = mix(vec3(0.31,0.12,0.92),vec3(0.38,0.91,1.0),smoothstep(-0.65,0.85,R.x));
-      hue = mix(hue, hue.gbr, tint);
+      vec3 spectral = 0.54 + 0.46 * cos(6.283185 *
+                      (vec3(0.0,0.34,0.67) + tint + R.y * 0.22 + facing * 0.17));
+      hue = mix(hue, spectral, 0.7);
       vec3 color = (vec3(0.095,0.075,0.17) + hue*(light*0.46+rim*0.65))*ridges;
       color += vec3(0.9,0.82,1.0)*key*0.92 + hue*strip*0.45;
       gl_FragColor = vec4(color,1.0);
@@ -85,29 +97,45 @@ function startSculpture() {
   const shape = gl.getUniformLocation(program, 'shape');
   const tint = gl.getUniformLocation(program, 'tint');
   const chapters = [...document.querySelectorAll('[data-scene]')];
-  const poses = [[0,0,0], [0.65,0.3,0.2], [1.5,0.65,0.85], [2.3,-0.3,0.45], [3.2,0.45,0.2], [4.2,-0.15,0.72]];
-  let pitch = -0.35, yaw = 0.35, aimPitch = pitch, aimYaw = yaw;
-  let chapter = -1, material = 0, form = 0, targetMaterial = 0, targetForm = 0;
+  const poses = [[0.35,0.18,0.10], [1.08,-0.42,0.27], [2.28,0.74,0.52],
+                 [3.3,-0.55,0.71], [4.08,0.65,0.84], [5.2,-0.25,1.06]];
+  let pitch = -0.35, yaw = poses[0][0], aimPitch = pitch, aimYaw = yaw;
+  let material = poses[0][2], form = poses[0][1], targetMaterial = material, targetForm = form;
+  let chapter = -1, dragYaw = 0, dragPitch = 0, pointer, raf, scrollFrame, onscreen = true, lost = false;
+  let boundaries = [];
+
+  function measure() {
+    boundaries = chapters.map((element) => element.getBoundingClientRect().top + scrollY);
+    syncChapter();
+  }
 
   function syncChapter() {
+    scrollFrame = 0;
+    const readingLine = scrollY + innerHeight * 0.38;
+    const last = poses.length - 1;
     let index = 0;
-    for (let i = 1; i < chapters.length; i++) {
-      if (chapters[i].getBoundingClientRect().top > innerHeight * 0.52) break;
-      index = i;
-    }
-    if (index === chapter) return;
-    chapter = index;
-    const [turn, distortion, color] = poses[index];
-    if (!preference.matches) {
-      aimYaw += Math.atan2(Math.sin(turn - aimYaw), Math.cos(turn - aimYaw));
-      aimPitch = -0.35 + distortion * 0.6;
-    }
+    while (index < last && readingLine >= boundaries[index + 1]) index++;
+    const next = Math.min(last, index + 1);
+    const span = boundaries[next] - boundaries[index];
+    const progress = preference.matches || span <= 0 ? 0 :
+      Math.max(0, Math.min(1, (readingLine - boundaries[index]) / span));
+    const blend = progress * progress * (3 - 2 * progress);
+    const [turn, distortion, color] = poses[index].map((value, axis) =>
+      value + (poses[next][axis] - value) * blend);
+    aimYaw = (preference.matches ? poses[0][0] : turn) + dragYaw;
+    aimPitch = -0.35 + (preference.matches ? 0 : distortion * 0.5) + dragPitch;
     targetForm = distortion;
     targetMaterial = color;
-    stage.dataset.chapter = chapters[index].dataset.scene;
+    if (chapter !== index) {
+      chapter = index;
+      stage.dataset.chapter = chapters[index].dataset.scene;
+    }
     schedule();
   }
-  let pointer, raf, onscreen = true, lost = false;
+
+  function requestChapter() {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(syncChapter);
+  }
 
   function draw() {
     raf = 0;
@@ -121,7 +149,7 @@ function startSculpture() {
       gl.viewport(0, 0, width, height);
     }
     const mobile = width / ratio < 650;
-    const scale = mobile ? 2.0 : 2.8;
+    const scale = mobile ? 2.05 : 3.1;
     const ease = preference.matches ? 1 : 0.16;
     pitch += (aimPitch - pitch) * ease;
     yaw += (aimYaw - yaw) * ease;
@@ -144,31 +172,32 @@ function startSculpture() {
   draw();
   stage.dataset.live = '';
   rotate.hidden = false;
-  syncChapter();
-  document.addEventListener('scroll', syncChapter, { passive: true });
-  window.addEventListener('resize', syncChapter);
-  new ResizeObserver(schedule).observe(stage);
+  measure();
+  document.addEventListener('scroll', requestChapter, { passive: true });
+  const resize = new ResizeObserver(measure);
+  resize.observe(document.body);
+  resize.observe(stage);
   new IntersectionObserver(([entry]) => {
     onscreen = entry.isIntersecting;
     schedule();
   }).observe(stage);
   document.addEventListener('visibilitychange', schedule);
-  preference.addEventListener('change', schedule);
+  preference.addEventListener('change', syncChapter);
 
   rotate.addEventListener('click', () => {
-    aimYaw += Math.PI / 3;
-    schedule();
+    dragYaw += Math.PI / 3;
+    syncChapter();
   });
   canvas.addEventListener('pointerdown', (event) => {
     if (!event.isPrimary || event.button !== 0) return;
-    pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, pitch: aimPitch, yaw: aimYaw };
+    pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, pitch: dragPitch, yaw: dragYaw };
     canvas.setPointerCapture(event.pointerId);
   });
   canvas.addEventListener('pointermove', (event) => {
     if (!pointer || event.pointerId !== pointer.id) return;
-    aimYaw = pointer.yaw + (event.clientX - pointer.x) * 0.013;
-    aimPitch = pointer.pitch + (event.clientY - pointer.y) * 0.013;
-    schedule();
+    dragYaw = pointer.yaw + (event.clientX - pointer.x) * 0.013;
+    dragPitch = Math.max(-1.3, Math.min(1.3, pointer.pitch + (event.clientY - pointer.y) * 0.013));
+    syncChapter();
   });
   canvas.addEventListener('lostpointercapture', () => { pointer = undefined; });
   canvas.addEventListener('webglcontextlost', () => {

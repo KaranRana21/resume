@@ -25,12 +25,15 @@
   <a class="pill header-contact" href="#contact">Get in touch</a>
 </header>
 <div class="hero-stage">
+    <div class="scene-field" aria-hidden="true"><i></i><i></i><i></i></div>
     <picture class="hero-picture" aria-hidden="true">
       <source media="(max-width: 650px)" srcset="assets/hero-vermilion-small.webp">
       <img src="assets/hero-vermilion.webp" alt="" width="1440" height="960" fetchpriority="high">
     </picture>
     <canvas class="sculpture" aria-hidden="true"></canvas>
-    <button class="sculpture-turn" type="button" hidden>Rotate sculpture</button>
+    <div class="scene-controls">
+      <button class="sculpture-turn" type="button" hidden>Rotate sculpture</button>
+    </div>
 </div>
 <main id="main">
 <section class="chapter hero wrap" aria-labelledby="hero-title" data-scene="intro">

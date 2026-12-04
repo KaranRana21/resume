@@ -106,3 +106,26 @@ details p { margin-top: .5rem; }
   .metrics { background: #090713ee; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+.hero-stage {
+  --field: #be8cff;
+  --light-field: #3b245f;
+  background: radial-gradient(ellipse at 52% 46%, var(--light-field), #151025 52%, transparent 76%);
+}
+.hero-stage[data-chapter="proof"] { --field: #ffa595; --light-field: #482337; }
+.hero-stage[data-chapter="work"] { --field: #92ffe5; --light-field: #143c44; }
+.hero-stage[data-chapter="experience"] { --field: #ff9dd8; --light-field: #482041; }
+.hero-stage[data-chapter="about"] { --field: #a4b4ff; --light-field: #252a61; }
+.hero-stage[data-chapter="contact"] { --field: #e9bfff; --light-field: #462856; }
+.scene-field { position: absolute; inset: 5% 3% 12%; display: grid; place-items: center; pointer-events: none; mask-image: radial-gradient(ellipse,black 31%,transparent 74%); }
+.scene-field::before { content: ""; position: absolute; inset: 0; opacity: .3; background: radial-gradient(circle,var(--field) 0 1px,transparent 1.25px) 0 0 / 24px 24px; }
+.scene-field i { grid-area: 1 / 1; width: 89%; height: 35%; border: 1px solid var(--field); opacity: .4; border-radius: 50%; transform: rotate(-21deg); }
+.scene-field i:nth-child(2) { width: 84%; height: 49%; transform: rotate(29deg); opacity: .28; }
+.scene-field i:nth-child(3) { width: 67%; height: 74%; transform: rotate(35deg); opacity: .2; }
+.scene-controls { position: absolute; right: 7%; bottom: 5%; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: end; gap: .55rem 1rem; }
+.scene-controls .sculpture-turn { position: static; }
+@media (max-width: 720px) {
+  .hero-stage { background-size: 100% 55svh; background-repeat: no-repeat; }
+  .scene-field { inset: 0 0 auto; height: 52svh; }
+  .scene-controls { bottom: auto; top: .7rem; right: 4%; }
+}
