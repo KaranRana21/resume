@@ -123,7 +123,9 @@ details p { margin-top: .5rem; }
 .scene-field i:nth-child(2) { width: 84%; height: 49%; transform: rotate(29deg); opacity: .28; }
 .scene-field i:nth-child(3) { width: 67%; height: 74%; transform: rotate(35deg); opacity: .2; }
 .scene-controls { position: absolute; right: 7%; bottom: 5%; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: end; gap: .55rem 1rem; }
-.scene-controls .sculpture-turn { position: static; }
+.sculpture-tools { display: flex; flex-wrap: wrap; justify-content: end; gap: .35rem; }
+.sculpture-tools button { position: static; min-height: 44px; background: #151025; border: 1px solid var(--line); padding: .45rem .75rem; font-size: .875rem; }
+.sculpture-tools button:hover, .sculpture-tools button[aria-pressed="true"] { background: var(--field); border-color: var(--field); color: #161025; }
 @media (max-width: 720px) {
   .hero-stage { background-size: 100% 55svh; background-repeat: no-repeat; }
   .scene-field { inset: 0 0 auto; height: 52svh; }

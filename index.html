@@ -32,7 +32,11 @@
     </picture>
     <canvas class="sculpture" aria-hidden="true"></canvas>
     <div class="scene-controls">
-      <button class="sculpture-turn" type="button" hidden>Rotate sculpture</button>
+      <div class="sculpture-tools" role="group" aria-label="Sculpture controls" hidden>
+        <button class="sculpture-turn" type="button">Rotate</button>
+        <button class="sculpture-mesh" type="button" aria-pressed="false">X-ray</button>
+        <button class="sculpture-reset" type="button">Reset view</button>
+      </div>
     </div>
 </div>
 <main id="main">
