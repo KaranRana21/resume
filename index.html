@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-theme="orbit">
+<html lang="en" data-theme="story">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Karan Rana | Software Engineer · Full-Stack, Applied AI &amp; DevOps</title>
   <meta name="description" content="Karan Rana — software engineer working across full-stack applications, applied AI, DevOps, Linux infrastructure and technical delivery. Explore engineering projects, experience and source code.">
-  <meta name="theme-color" content="#080b18">
+  <meta name="theme-color" content="#f3efe5">
   <link rel="canonical" href="https://www.karanrana.co.in/">
   <meta property="og:title" content="Karan Rana — From code to production">
   <meta property="og:description" content="Software engineering, full-stack systems, applied AI, Linux and DevOps. Real work. Verifiable engineering evidence.">
@@ -18,80 +18,119 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="story.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Karan Rana","jobTitle":"Software Engineer","url":"https://www.karanrana.co.in/","sameAs":["https://github.com/KaranRana21","https://www.linkedin.com/in/karanrana7"]}</script>
   <script src="app.js" defer></script>
-  <script src="motion.js" type="module"></script>
-  <script src="orbit-controller.js" type="module"></script>
+  <script src="story.js" type="module"></script>
 </head>
-<body id="top">
+<body id="top" class="story-page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header">
-      <a class="brand" href="#top"><span class="mark" aria-hidden="true">KR<span>.</span></span><span>Karan Rana</span></a>
-      <nav aria-label="Main navigation">
-        <a href="#work">Work</a><a href="#applications">Web apps</a><a href="#experience">Experience</a><a href="#about">Skills</a>
+      <a class="brand" href="#top"><span class="story-mark" aria-hidden="true">KR<span>.</span></span><span>Karan Rana</span></a>
+      <nav class="story-nav" aria-label="Main navigation">
+        <a href="#experience">Journey</a><a href="#work">Work</a><a href="#applications">Web apps</a><a href="#about">Skills</a>
       </nav>
-      <div class="header-actions"><select class="theme-select" aria-label="Design theme" hidden><option value="orbit">Orbit</option><option value="atlas">Atlas</option><option value="editorial">Light</option><option value="dark">Dark</option></select><a class="button small header-contact" href="#contact">Contact <span class="arrow" aria-hidden="true"></span></a></div>
+      <a class="button small header-contact" href="#contact">Contact <span class="arrow" aria-hidden="true"></span></a>
     </div>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
   </header>
   <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="square"></span> Software engineer <span class="separator">/</span> India</p>
-        <h1 id="hero-title">Karan Rana<span class="accent">.</span></h1>
-        <div class="hero-narrative">
-        <p class="hero-title">From code<br><span class="hero-italic">to production</span><span class="accent">.</span></p>
-        <p class="hero-description">I build software across the full delivery lifecycle: customer-facing products, backend systems, applied AI, Linux infrastructure and DevOps.</p>
-        <p class="hero-sub">Four years of professional engineering and technical delivery. Open to full-stack, applied AI, DevOps and forward deployed engineering roles.</p>
-        <div class="actions">
-          <a class="button primary" href="#work">Explore work <span class="arrow down" aria-hidden="true"></span></a>
-          <a class="button" href="https://github.com/KaranRana21">GitHub <span class="arrow" aria-hidden="true"></span></a>
+    <section class="story-cover" aria-labelledby="hero-title">
+      <div class="wrap cover-grid">
+        <div class="cover-copy">
+          <p class="story-kicker"><span>00</span> / Prologue <span class="story-rule"></span> Software engineer · India</p>
+          <h1 id="hero-title">Karan<span class="name-break"> Rana<span class="story-dot">.</span></span></h1>
+          <p class="cover-headline">From code<br><em>to production.</em></p>
+          <p class="cover-intro">I build software across the full delivery lifecycle: customer-facing products, backend systems, applied AI, Linux infrastructure and DevOps.</p>
+          <p class="cover-sub">Four years of professional engineering and technical delivery. Open to full-stack, applied AI, DevOps and forward deployed engineering roles.</p>
+          <div class="actions cover-actions">
+            <a class="button primary" href="#experience">Start my story <span class="arrow down" aria-hidden="true"></span></a>
+            <a class="button" href="#work">Explore work <span class="arrow" aria-hidden="true"></span></a>
+            <a class="text-link cover-github" href="https://github.com/KaranRana21">GitHub <span class="arrow" aria-hidden="true"></span></a>
+          </div>
         </div>
-        </div>
+        <figure class="cover-art">
+          <div class="art-top"><span>FIG. 01</span><span>A path, not a checklist.</span></div>
+          <img src="assets/story-path.svg" alt="Illustrated red thread through three architectural thresholds, a metaphor for my engineering journey." width="640" height="700" fetchpriority="low" decoding="async">
+          <figcaption><span>2021 — NOW</span><span>Still building.</span></figcaption>
+        </figure>
       </div>
-      <div class="hero-visual" role="group" aria-label="Four stages of engineering delivery">
-        <div class="panel-top"><span>ENGINEERING / DELIVERY</span><span class="panel-index">KR — 01</span></div>
-        <div class="orbit-instrument">
-          <div class="orbit-field" aria-hidden="true">
-            <picture class="orbit-poster"><source media="(max-width: 600px)" srcset="assets/orbit-poster-small.webp"><img src="assets/orbit-poster.webp" width="800" height="800" alt="" decoding="async" fetchpriority="low"></picture>
-            <canvas class="orbit-canvas" width="800" height="800" aria-hidden="true"></canvas>
-          </div>
-          <div class="orbit-utilities" data-design-control>
-            <button class="orbit-enable" type="button" hidden>Activate 3D</button>
-            <div class="orbit-controls" role="group" aria-label="Orbital sculpture controls" hidden>
-              <button class="orbit-rotate" type="button">Rotate view</button>
-              <button class="orbit-pause" type="button" aria-pressed="false">Pause motion</button>
-            </div>
+      <div class="wrap cover-bottom"><span>From building websites to owning systems.</span><span class="cover-scroll">Scroll to read the journey <span aria-hidden="true">↓</span></span></div>
+    </section>
+    <section class="journey section" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <div class="section-heading story-section-heading">
+          <div><p class="story-kicker"><span>01</span> / My journey</p><h2 id="experience-title">Built in the <em>real world.</em></h2></div>
+          <p>From product implementation to server operations, support leadership and customer-facing delivery.</p>
+        </div>
+        <div class="journey-grid">
+          <aside class="journey-index" aria-label="Journey chapters">
+            <p class="story-kicker">Chapters</p>
+            <nav aria-label="Career chapters">
+              <a href="#chapter-2022"><span>2022</span> Learn to ship</a>
+              <a href="#chapter-2023"><span>2023</span> Own the outcome</a>
+              <a href="#chapter-2026"><span>2026</span> Build independently</a>
+            </nav>
+            <p class="journey-index-note">B.Tech. in Computer Science Engineering, 2021.</p>
+          </aside>
+          <div class="journey-chapters">
+            <article class="story-chapter chapter-one" id="chapter-2022" data-chapter="chapter-2022">
+              <div class="chapter-top"><span>CHAPTER 01 / FOUNDATION</span><span>DEC 2022 — DEC 2023</span></div>
+              <div class="chapter-year" aria-hidden="true">2022<span>.</span></div>
+              <h3>First, I learned<br>to <em>ship.</em></h3>
+              <div class="chapter-detail"><div><h4>Software Developer</h4><p class="company">NetzOptimize Inc.</p></div><p>Deployed 50+ web applications and configured web servers and databases. Built responsive WordPress features and optimized code, images and assets.</p></div>
+              <div class="chapter-end"><span class="chapter-number">50<span>+</span></span><span>Web applications deployed.</span><a class="chapter-next" href="#chapter-2023">Next: responsibility <span aria-hidden="true">→</span></a></div>
+            </article>
+            <article class="story-chapter chapter-two" id="chapter-2023" data-chapter="chapter-2023">
+              <div class="chapter-top"><span>CHAPTER 02 / RESPONSIBILITY</span><span>DEC 2023 — JAN 2026</span></div>
+              <div class="chapter-year" aria-hidden="true">2023<span>.</span></div>
+              <h3>Then, I learned<br>to <em>own the outcome.</em></h3>
+              <div class="chapter-detail"><div><h4>Senior Software Developer &amp; Server and Support Operations Lead</h4><p class="company">NetzOptimize Inc.</p></div><p>Led a four-person WordPress support team, mentored a junior developer and an intern, and oversaw updates and monthly health reports for 80+ sites. Replaced heavy plugins with custom JavaScript, cutting load times by up to 40% on affected sites.</p></div>
+              <div class="chapter-end"><span class="chapter-number">80<span>+</span></span><span>Websites supported.</span><a class="chapter-next" href="#chapter-2026">Next: independence <span aria-hidden="true">→</span></a></div>
+            </article>
+            <article class="story-chapter chapter-three" id="chapter-2026" data-chapter="chapter-2026">
+              <div class="chapter-top"><span>CHAPTER 03 / INDEPENDENCE</span><span>FEB 2026 — PRESENT</span></div>
+              <div class="chapter-year" aria-hidden="true">2026<span>.</span></div>
+              <h3>Now, I build from<br><em>brief to launch.</em></h3>
+              <div class="chapter-detail"><div><h4>Founder &amp; Web Developer</h4><p class="company">Kailasam.dev</p></div><p>Build websites and prototypes across hospitality and retail. Own requirements, implementation, deployment and iteration, with attention to responsive behavior and customer workflows.</p></div>
+              <div class="chapter-end"><span class="chapter-number today">Today<span>.</span></span><span>Independent studio and engineering work.</span><a class="chapter-next" href="#story-proof">Continue the story <span aria-hidden="true">→</span></a></div>
+            </article>
           </div>
         </div>
-        <div class="atlas-instrument" aria-hidden="true"><div class="atlas-object">
-<img class="atlas-svg" src="assets/atlas-stack.svg" width="532" height="606" alt="" loading="lazy" decoding="async" fetchpriority="low">
-        </div></div>
-        <div class="diagram-hero">
-          <div class="stage-line" aria-hidden="true"></div>
-          <div class="stage"><span class="stage-no">01</span><div><strong>Build</strong><small>React · TypeScript · Python</small></div><span class="stage-symbol" aria-hidden="true">&lt;/&gt;</span></div>
-          <div class="stage"><span class="stage-no">02</span><div><strong>Integrate</strong><small>APIs · SQL · Applied AI</small></div><span class="stage-symbol" aria-hidden="true">⇄</span></div>
-          <div class="stage"><span class="stage-no">03</span><div><strong>Deploy</strong><small>CI/CD · Docker · AWS</small></div><span class="stage-symbol" aria-hidden="true">↑</span></div>
-          <div class="stage stage-highlight"><span class="stage-no">04</span><div><strong>Operate</strong><small>Linux · Nginx · Reliability</small></div><span class="stage-symbol" aria-hidden="true">◎</span></div>
-        </div>
-        <div class="panel-bottom"><span><i></i> End-to-end delivery</span><span>Code → Systems → People</span></div>
       </div>
     </section>
-    <section class="proof wrap" aria-label="Professional experience highlights">
-      <p class="eyebrow proof-label">Professional work <span class="accent">/</span> NetzOptimize Inc.</p>
+    <section class="proof wrap" id="story-proof" aria-label="Professional experience highlights">
+      <p class="eyebrow proof-label">What those years add up to <span class="accent">/</span> Professional work · NetzOptimize Inc.</p>
       <dl class="metrics">
         <div><dt>Websites supported</dt><dd>80<span>+</span></dd></div>
         <div><dt>Web applications deployed</dt><dd>50<span>+</span></dd></div>
         <div><dt>Load-time reduction on affected sites</dt><dd><small>Up to</small> 40<span>%</span></dd></div>
         <div><dt>Support team led</dt><dd>4<span class="metric-unit">people</span></dd></div>
       </dl>
+    </section>    <section class="personal-interlude" aria-labelledby="personal-title">
+      <div class="wrap personal-grid">
+        <div><p class="story-kicker"><span>INTERLUDE</span> / What matters to me</p><h2 id="personal-title">Engineering is about <em>people, too.</em></h2></div>
+        <p>I enjoy leadership, mentoring teammates and communicating with clients. For me, technical delivery means understanding the problem, making the right thing work and staying accountable for the outcome.</p>
+      </div>
+    </section>
+    <section class="delivery-story" id="approach" aria-labelledby="approach-title">
+      <div class="wrap">
+        <div class="section-heading story-section-heading"><div><p class="story-kicker"><span>02</span> / How I think</p><h2 id="approach-title">A project doesn't end <em>at launch.</em></h2></div><p>Engineering delivery spans the interfaces people use, the systems behind them, and the infrastructure that keeps them running.</p></div>
+        <div class="delivery-label"><span>ENGINEERING / DELIVERY</span><span>KR — 01</span></div>
+        <div class="story-steps" role="group" aria-label="Four stages of engineering delivery">
+          <div class="story-step"><p>01</p><h3>Build</h3><span>React · TypeScript · Python</span></div>
+          <div class="story-step"><p>02</p><h3>Integrate</h3><span>APIs · SQL · Applied AI</span></div>
+          <div class="story-step"><p>03</p><h3>Deploy</h3><span>CI/CD · Docker · AWS</span></div>
+          <div class="story-step final-step"><p>04</p><h3>Operate</h3><span>Linux · Nginx · Reliability</span></div>
+        </div>
+        <div class="delivery-label bottom"><span>End-to-end delivery</span><span>Code → Systems → People</span></div>
+      </div>
     </section>
     <section class="section wrap" id="work" aria-labelledby="work-title">
       <div class="section-heading">
-        <div><p class="eyebrow"><span class="accent">01</span> / Engineering portfolio</p><h2 id="work-title">Systems in practice<span class="accent">.</span></h2></div>
+        <div><p class="eyebrow"><span class="accent">03</span> / Engineering portfolio</p><h2 id="work-title">Systems in <em>practice.</em></h2></div>
         <p>Three runnable personal projects. Each explores a real engineering problem with architecture, tests and clear boundaries.</p>
       </div>
       <div class="feature-list">
@@ -157,7 +196,7 @@
       </div>
     </section>
     <section class="section wrap applications-section" id="applications" aria-labelledby="applications-title">
-      <div class="section-heading"><div><p class="eyebrow"><span class="accent">02</span> / Web application engineering</p><h2 id="applications-title">React, Next.js<br>&amp; full-stack sites<span class="accent">.</span></h2></div><p>Frontend component work, modern React experiences and server-backed applications. Actual implementation stacks and contributions, separate from the systems prototypes above.</p></div>
+      <div class="section-heading"><div><p class="eyebrow"><span class="accent">04</span> / Web application engineering</p><h2 id="applications-title">React, Next.js<br>&amp; <em>full-stack sites.</em></h2></div><p>Frontend component work, modern React experiences and server-backed applications. Actual implementation stacks and contributions, separate from the systems prototypes above.</p></div>
       <div class="application-lanes">
         <div class="application-lane">
           <div class="lane-heading"><span class="lane-index">A / UI ENGINEERING</span><h3>React &amp; Next.js</h3><p>Component-driven interfaces and interactive web experiences.</p></div>
@@ -173,7 +212,7 @@
       <div class="application-note"><span class="eyebrow">Related integration</span><p>For AI-assisted messaging and backend workflows, explore the <a href="#projects">WhatsApp Scheduling Assistant</a> below.</p></div>
     </section>
     <section class="section wrap project-section" id="projects" aria-labelledby="projects-title">
-      <div class="section-heading"><div><p class="eyebrow"><span class="accent">03</span> / Product, web &amp; tooling</p><h2 id="projects-title">Beyond the lab<span class="accent">.</span></h2></div><p>Selected application builds, integrations, web experiences and developer tooling. Contributions described as work completed, not ownership of entire products.</p></div>
+      <div class="section-heading"><div><p class="eyebrow"><span class="accent">05</span> / Product, web &amp; tooling</p><h2 id="projects-title">Beyond <em>the lab.</em></h2></div><p>Selected application builds, integrations, web experiences and developer tooling. Contributions described as work completed, not ownership of entire products.</p></div>
       <div class="filters" role="group" aria-label="Filter additional projects" hidden>
         <button type="button" data-filter="all" aria-pressed="true">All</button>
         <button type="button" data-filter="frontend" aria-pressed="false">Applications</button>
@@ -192,18 +231,8 @@
       </div>
       <a class="button all-projects" href="https://github.com/KaranRana21">More on GitHub <span class="arrow" aria-hidden="true"></span></a>
     </section>
-    <section class="section experience-section" id="experience" aria-labelledby="experience-title">
-      <div class="wrap">
-        <div class="section-heading"><div><p class="eyebrow"><span class="accent">04</span> / Professional experience</p><h2 id="experience-title">Built in the real world<span class="accent">.</span></h2></div><p>From product implementation to server operations, support leadership and customer-facing delivery.</p></div>
-        <ol class="timeline">
-          <li><p class="date">FEB 2026 — PRESENT</p><div><h3>Founder &amp; Web Developer</h3><p class="company">Kailasam.dev</p></div><p>Build websites and prototypes across hospitality and retail. Own requirements, implementation, deployment and iteration, with attention to responsive behavior and customer workflows.</p></li>
-          <li><p class="date">DEC 2023 — JAN 2026</p><div><h3>Senior Software Developer &amp; Server and Support Operations Lead</h3><p class="company">NetzOptimize Inc.</p></div><p>Led a four-person WordPress support team, mentored a junior developer and an intern, and oversaw updates and monthly health reports for 80+ sites. Replaced heavy plugins with custom JavaScript, cutting load times by up to 40% on affected sites.</p></li>
-          <li><p class="date">DEC 2022 — DEC 2023</p><div><h3>Software Developer</h3><p class="company">NetzOptimize Inc.</p></div><p>Deployed 50+ web applications and configured web servers and databases. Built responsive WordPress features and optimized code, images and assets.</p></li>
-        </ol>
-      </div>
-    </section>
     <section class="section wrap" id="about" aria-labelledby="skills-title">
-      <div class="section-heading"><div><p class="eyebrow"><span class="accent">05</span> / Technical capability</p><h2 id="skills-title">Across the stack<span class="accent">.</span></h2></div><p>Professional web and server operations, extended through hands-on system projects in backend engineering, applied AI and infrastructure automation.</p></div>
+      <div class="section-heading"><div><p class="eyebrow"><span class="accent">06</span> / Technical capability</p><h2 id="skills-title">Across <em>the stack.</em></h2></div><p>Professional web and server operations, extended through hands-on system projects in backend engineering, applied AI and infrastructure automation.</p></div>
       <dl class="skills">
         <div><dt><span>01</span> Software engineering</dt><dd>Application architecture · API design and integration · Git · debugging · automated testing · performance · release management</dd></div>
         <div><dt><span>02</span> Frontend &amp; web</dt><dd>JavaScript (ES6+) · TypeScript · React · Next.js · HTML · CSS · Tailwind CSS · GSAP · WebGL · responsive design</dd></div>
@@ -218,9 +247,9 @@
   </main>
   <footer class="contact" id="contact">
     <div class="wrap contact-inner">
-      <p class="eyebrow">06 / Get in touch</p>
+      <p class="eyebrow">07 / The next chapter · Get in touch</p>
       <div class="contact-grid"><div><h2>Let's build<br>something<span>.</span></h2><p>Open to software engineering, full-stack, applied AI, DevOps and forward deployed roles. Based in Karnal, India; open to relocation and remote opportunities.</p></div><div class="contact-actions"><a class="button primary dark" href="mailto:krican07@gmail.com">Email me <span class="arrow" aria-hidden="true"></span></a><a class="button dark" href="https://github.com/KaranRana21">GitHub <span class="arrow" aria-hidden="true"></span></a><a class="button dark" href="https://www.linkedin.com/in/karanrana7">LinkedIn <span class="arrow" aria-hidden="true"></span></a></div></div>
-      <div class="footer-line"><span>Karan Rana · Software Engineer</span><a href="#top">Back to top ↑</a></div>
+      <div class="footer-line"><span>Karan Rana · Software Engineer</span><a href="editions.html">Design archive</a><a href="#top">Back to top ↑</a></div>
     </div>
   </footer>
 </body>

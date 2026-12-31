@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="700" viewBox="0 0 640 700" fill="none" role="img" aria-label="Three architectural thresholds connected by a red thread, an artistic metaphor for a career journey">
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#f3eee2"/><stop offset="1" stop-color="#dcd3bd"/></linearGradient>
+    <linearGradient id="ink" x2=".4" y2="1"><stop stop-color="#3b3b37"/><stop offset="1" stop-color="#171a18"/></linearGradient>
+    <linearGradient id="slab" x2=".8" y2="1"><stop stop-color="#fff9eb"/><stop offset="1" stop-color="#c3baa5"/></linearGradient>
+    <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".6" fill="#282c25" opacity=".16"/></pattern>
+  </defs>
+  <rect width="640" height="700" fill="url(#paper)"/>
+  <rect x="20" y="20" width="600" height="660" fill="none" stroke="#393c31" stroke-opacity=".28"/>
+  <rect x="20" y="20" width="600" height="660" fill="url(#dots)" opacity=".40"/>
+  <!-- A staircase assembled from sculptural planes: foundation, responsibility, independence. -->
+  <g opacity=".19" stroke="#625e50" stroke-width="1">
+    <path d="M43 554L314 422 599 552M43 582L314 450 599 580M43 610L314 478 599 608"/>
+    <path d="M84 638L514 429M131 654L557 446M178 668L604 463"/>
+    <path d="M97 50v595M544 50v595" stroke-dasharray="4 8"/>
+  </g>
+  <!-- foundation: first threshold on a heavy stone plinth -->
+  <path d="M68 525L232 445 392 520 228 602Z" fill="#eee3cf" stroke="#373b31"/>
+  <path d="M68 525v37l160 77v-37Z" fill="#a39b85" stroke="#373b31"/>
+  <path d="M228 602l164-82v37l-164 82Z" fill="#6a6b59" stroke="#373b31"/>
+  <path d="M126 508v-145c0-43 35-78 78-78s78 35 78 78v89l-37 19v-108c0-23-18-41-41-41s-41 18-41 41v126Z" fill="url(#ink)" stroke="#1a1d17"/>
+  <path d="M282 452l25-12v-89c0-43-35-78-78-78l-25 12c43 0 78 35 78 78Z" fill="#858575" stroke="#1a1d17"/>
+  <path d="M204 285l25-12c-17-4-37 0-49 5Z" fill="#e7dcc6"/>
+  <!-- leadership: middle elevated threshold and steps -->
+  <path d="M235 395l166-83 157 77-166 84Z" fill="#e3d9c4" stroke="#36392e"/>
+  <path d="M235 395v52l157 78v-52Z" fill="#9a917c" stroke="#36392e"/>
+  <path d="M392 473l166-84v52l-166 84Z" fill="#595e50" stroke="#36392e"/>
+  <path d="M302 398V220c0-49 39-88 88-88s88 39 88 88v103l-42 21V220c0-25-20-46-46-46s-46 21-46 46v157Z" fill="#f7f0de" stroke="#2e3329" stroke-width="1.4"/>
+  <path d="M478 323l28-14V206c0-49-39-88-88-88l-28 14c49 0 88 39 88 88Z" fill="#8f8b76" stroke="#2e3329"/>
+  <path d="M344 377l42-21V235c0-25 20-46 46-46l-42-15c-26 0-46 21-46 46Z" fill="#56594a" stroke="#2e3329"/>
+  <!-- present: a deliberately open, luminous aperture rather than an imagined destination -->
+  <path d="M372 274l143-70 99 48-140 72Z" fill="#e9d9bd" stroke="#36392e"/>
+  <path d="M372 274v47l102 52v-49Z" fill="#ab9877" stroke="#36392e"/>
+  <path d="M474 324l140-72v49l-140 72Z" fill="#615747" stroke="#36392e"/>
+  <path d="M448 275V130c0-45 35-81 80-81s80 36 80 81v96l-31 15v-111c0-28-22-50-49-50s-49 22-49 50v130Z" fill="#bd3e30" stroke="#853226" stroke-width="1.6"/>
+  <path d="M608 226l17-9v-94c0-45-35-81-80-81l-17 7c45 0 80 36 80 81Z" fill="#792f25" stroke="#853226"/>
+  <path d="M479 260l24-12V145c0-26 20-47 45-50l-20-15c-27 0-49 22-49 50Z" fill="#8d392c"/>
+  <!-- thread passes each threshold; the red path is the only expressive motion. -->
+  <path d="M35 625C79 637 114 636 150 617L217 582C239 571 240 553 218 540L187 522C160 507 161 487 190 473L322 407C342 397 344 379 326 367L310 355C292 340 302 320 326 308L472 236C495 224 499 209 481 196L469 187C452 174 460 154 483 143L552 111C580 98 605 105 620 118" stroke="#262b21" stroke-opacity=".17" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M35 621C79 633 114 632 150 613L217 578C239 567 240 549 218 536L187 518C160 503 161 483 190 469L322 403C342 393 344 375 326 363L310 351C292 336 302 316 326 304L472 232C495 220 499 205 481 192L469 183C452 170 460 150 483 139L552 107C580 94 605 101 620 114" stroke="#c94030" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="35" cy="621" r="9" fill="#f3eee2" stroke="#c94030" stroke-width="4"/>
+  <path d="M606 113l14 1-7-12" stroke="#c94030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="#33382e" stroke-opacity=".4"><path d="M38 38h24m-12-12v24M578 38h24m-12-12v24M38 662h24m-12-12v24M578 662h24m-12-12v24"/></g>
+</svg>
