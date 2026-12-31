@@ -64,7 +64,7 @@ def run():
                 page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
                 response = page.goto(base, wait_until="networkidle")
                 assert response.status == 200
-                assert page.locator("html").get_attribute("data-theme") == "editorial"
+                assert page.locator("html").get_attribute("data-theme") == "atlas"
                 assert page.locator("h1").count() == 1
                 assert page.locator(".feature").count() == 3
                 assert page.locator("#applications .application").count() == 4
@@ -82,24 +82,28 @@ def run():
                     page.screenshot(path=str(Path(shots) / f"full-{width}.png"),full_page=True)
                     page.locator("#work").scroll_into_view_if_needed()
                     page.screenshot(path=str(Path(shots) / f"work-{width}.png"))
-                # Confirm appearance changes never alter copy or proof destinations.
+                # All three editions retain the same document and proof destinations.
                 copy = page.locator("main").text_content()
                 links = page.locator("a[href]").evaluate_all("(elements)=>elements.map(e=>e.getAttribute('href'))")
-                toggle = page.get_by_role("button",name="Dark theme")
-                toggle.click()
-                assert page.locator("html").get_attribute("data-theme") == "dark"
-                assert toggle.get_attribute("aria-pressed") == "true"
-                assert page.locator("main").text_content() == copy
-                assert page.locator("a[href]").evaluate_all("(elements)=>elements.map(e=>e.getAttribute('href'))") == links
-                check_layout(page)
-                if shots and width in (390,1440):
-                    page.evaluate("scrollTo(0,0)")
-                    page.screenshot(path=str(Path(shots) / f"dark-{width}.png"))
-                toggle.click()
-                assert page.locator("html").get_attribute("data-theme") == "editorial"
+                selector = page.get_by_role("combobox",name="Design theme")
+                assert page.locator(".atlas-instrument").is_visible()
+                for theme in ("editorial", "dark"):
+                    selector.select_option(theme)
+                    assert page.locator("html").get_attribute("data-theme") == theme
+                    assert selector.input_value() == theme
+                    assert not page.locator(".atlas-instrument").is_visible()
+                    assert page.locator("main").text_content() == copy
+                    assert page.locator("a[href]").evaluate_all("(elements)=>elements.map(e=>e.getAttribute('href'))") == links
+                    check_layout(page)
+                    if shots and width in (390,1440):
+                        page.evaluate("scrollTo(0,0)")
+                        page.screenshot(path=str(Path(shots) / f"{theme}-{width}.png"))
+                selector.select_option("atlas")
+                assert page.locator("html").get_attribute("data-theme") == "atlas"
+                assert page.locator(".atlas-instrument").is_visible()
                 assert not errors, (width, errors)
                 page.close()
-                print(f"PASS both appearance layouts {width}px")
+                print(f"PASS three appearance layouts {width}px")
             page = browser.new_page(viewport={"width":1440,"height":900}, reduced_motion="reduce")
             page.goto(base, wait_until="networkidle")
             page.keyboard.press("Tab")
@@ -119,16 +123,19 @@ def run():
             assert page.locator("a[href^='mailto:']").count() == 1
             assert page.get_by_role("link",name="Web apps").get_attribute("href")=="#applications"
             assert page.locator("#applications .application:visible").count()==4
-            toggle = page.get_by_role("button",name="Dark theme")
-            toggle.focus()
-            page.keyboard.press("Space")
+            selector = page.get_by_role("combobox",name="Design theme")
+            selector.focus()
+            page.keyboard.press("End")
             assert page.locator("html").get_attribute("data-theme") == "dark"
             page.reload(wait_until="networkidle")
             assert page.locator("html").get_attribute("data-theme") == "dark"
-            assert page.get_by_role("button",name="Dark theme").get_attribute("aria-pressed") == "true"
-            page.get_by_role("button",name="Dark theme").click()
+            assert page.get_by_role("combobox",name="Design theme").input_value() == "dark"
+            page.get_by_role("combobox",name="Design theme").select_option("editorial")
             page.reload(wait_until="networkidle")
             assert page.locator("html").get_attribute("data-theme") == "editorial"
+            page.get_by_role("combobox",name="Design theme").select_option("atlas")
+            page.reload(wait_until="networkidle")
+            assert page.locator("html").get_attribute("data-theme") == "atlas"
             print("PASS keyboard, filter, proof, application showcase, contact and persisted theme")
             page.close()
             page=browser.new_page(viewport={"width":390,"height":844},has_touch=True,is_mobile=True,reduced_motion="reduce")
@@ -151,15 +158,16 @@ def run():
                 page.goto(base,wait_until="networkidle")
                 page.evaluate("document.documentElement.style.fontSize='200%'")
                 check_layout(page)
-                page.get_by_role("button",name="Dark theme").click()
-                check_layout(page)
+                for theme in ("editorial","dark"):
+                    page.get_by_role("combobox",name="Design theme").select_option(theme)
+                    check_layout(page)
                 page.close()
             print("PASS 200% text-size reflow")
             page=browser.new_page(viewport={"width":390,"height":844},reduced_motion="reduce")
             page.add_init_script("Object.defineProperty(window, 'localStorage', {get(){throw new Error('unavailable')}})")
             page.goto(base,wait_until="networkidle")
-            assert page.locator("html").get_attribute("data-theme")=="editorial"
-            page.get_by_role("button",name="Dark theme").click()
+            assert page.locator("html").get_attribute("data-theme")=="atlas"
+            page.get_by_role("combobox",name="Design theme").select_option("dark")
             assert page.locator("html").get_attribute("data-theme")=="dark"
             page.close()
             print("PASS theme with blocked storage")
@@ -175,8 +183,9 @@ def run():
             assert page.locator("#applications .application:visible").count()==4
             assert page.locator(".feature:visible").count()==3
             assert not page.locator(".filters").is_visible()
-            assert not page.locator(".theme-toggle").is_visible()
-            assert page.locator("html").get_attribute("data-theme")=="editorial"
+            assert not page.locator(".theme-select").is_visible()
+            assert page.locator("html").get_attribute("data-theme")=="atlas"
+            assert page.locator(".atlas-instrument").is_visible()
             assert page.locator("a[href='lab.html']").is_visible()
             check_layout(page)
             page.goto(urljoin(base,"lab.html"),wait_until="networkidle")
@@ -207,8 +216,16 @@ def run():
             page.on("pageerror",lambda e:errors.append(str(e)))
             page.on("console",lambda msg:errors.append(msg.text) if msg.type=='error' else None)
             page.goto(base,wait_until="networkidle")
-            page.wait_for_timeout(850)
+            page.wait_for_timeout(1150)
             check_layout(page)
+            assert page.locator(".atlas-svg").evaluate("(e)=>e.complete && e.naturalWidth > 0")
+            assert (ROOT / "assets" / "atlas-stack.svg").read_text().count('class="atlas-layer"') == 4
+            assert page.locator(".atlas-instrument").is_visible()
+            page.locator(".hero-visual").hover(position={"x":30,"y":80})
+            page.wait_for_timeout(500)
+            check_layout(page)
+            page.mouse.move(5,5)
+            page.wait_for_timeout(500)
             assert not errors, errors
             page.goto(urljoin(base,"lab.html"),wait_until="networkidle")
             page.locator(".hero-stage[data-live]").wait_for()

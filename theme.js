@@ -2,28 +2,31 @@
 (() => {
   const root = document.documentElement;
   const color = document.querySelector('meta[name="theme-color"]');
-  const key = 'kr-portfolio-theme';
-  let theme = 'editorial';
+  const key = 'kr-portfolio-design-v2';
+  const themes = { atlas:'#11161b', editorial:'#f4f0e6', dark:'#111411' };
+  let theme = 'atlas';
   try {
-    if (localStorage.getItem(key) === 'dark') theme = 'dark';
+    const saved = localStorage.getItem(key);
+    if (Object.hasOwn(themes, saved)) theme = saved;
   } catch (_) {
-    // Storage unavailable: the default and session-only toggle still work.
+    // Storage unavailable: default and session-only selection still work.
   }
   function setTheme(value) {
-    theme = value === 'dark' ? 'dark' : 'editorial';
+    theme = Object.hasOwn(themes, value) ? value : 'atlas';
     root.dataset.theme = theme;
-    if (color) color.content = theme === 'dark' ? '#111411' : '#f4f0e6';
-    const toggle = document.querySelector('.theme-toggle');
-    if (toggle) toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+    if (color) color.content = themes[theme];
+    const selector = document.querySelector('.theme-select');
+    if (selector) selector.value = theme;
+    document.dispatchEvent(new Event('portfolio-theme-change'));
   }
   setTheme(theme);
   document.addEventListener('DOMContentLoaded', () => {
-    const toggle = document.querySelector('.theme-toggle');
-    if (!toggle) return;
+    const selector = document.querySelector('.theme-select');
+    if (!selector) return;
     setTheme(theme);
-    toggle.hidden = false;
-    toggle.addEventListener('click', () => {
-      setTheme(theme === 'dark' ? 'editorial' : 'dark');
+    selector.hidden = false;
+    selector.addEventListener('change', () => {
+      setTheme(selector.value);
       try { localStorage.setItem(key, theme); } catch (_) {}
     });
   }, { once: true });

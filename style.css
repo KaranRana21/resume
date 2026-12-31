@@ -184,3 +184,9 @@ details p{max-width:42rem;font-size:.88rem;color:var(--muted);padding-bottom:.7r
 .theme-symbol{display:inline-block;flex:none;width:.85rem;height:.85rem;border:1.5px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
 @media(max-width:700px){.header-actions{gap:.25rem}.theme-toggle{padding:.35rem .45rem;font-size:.72rem}.theme-toggle .theme-symbol{width:.75rem;height:.75rem}.header nav{order:3}}
 @media(max-width:360px){.header-actions{gap:.2rem}.theme-toggle{padding:.35rem .38rem}.theme-toggle>span:last-child{display:none}.theme-toggle{min-width:44px}}
+
+/* Three appearances share exactly one content document. */
+.atlas-instrument{display:none}
+.theme-select{min-height:44px;max-width:100%;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);font:700 .8rem/1.25 Manrope,Arial,sans-serif;padding:.45rem .45rem;cursor:pointer}
+.theme-select:hover{border-color:var(--accent)}
+@media(max-width:700px){.theme-select{font-size:.75rem;padding:.4rem .22rem;max-width:6rem}}
