@@ -95,7 +95,7 @@ def run():
             page.get_by_role("link",name="2023 Own the outcome").focus()
             page.keyboard.press("Enter")
             assert page.url.endswith("#chapter-2023")
-            page.wait_for_function("""document.querySelector('.journey-index a[href="#chapter-2023"]').getAttribute('aria-current')==='location'""")
+            page.locator('.journey-index a[href="#chapter-2023"][aria-current="location"]').wait_for(state="visible")
             assert page.locator(".reading-progress span").evaluate("(e)=>parseFloat(e.style.getPropertyValue('--read-progress'))>0")
             page.get_by_role("link",name="Next: independence").click()
             assert page.url.endswith("#chapter-2026")
