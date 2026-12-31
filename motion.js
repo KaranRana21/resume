@@ -27,6 +27,32 @@ function startMotionEnhancement() {
       }
     });
 
+    // Orbit's proof exhibits arrive as architectural plates, not hidden copy.
+    media.add('(prefers-reduced-motion: no-preference)', (context) => {
+      const plates = [...document.querySelectorAll('.feature .system-visual')];
+      let observer = null;
+      const seen = new WeakSet();
+      const start = () => {
+        if (observer) observer.disconnect();
+        if (document.documentElement.dataset.theme !== 'orbit') {
+          for (const plate of plates) { gsap.killTweensOf(plate); gsap.set(plate,{clearProps:'transform,opacity'}); }
+          return;
+        }
+        observer = new IntersectionObserver(context.add('arrive', entries => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting || seen.has(entry.target) || document.hidden) continue;
+            seen.add(entry.target); observer.unobserve(entry.target);
+            gsap.from(entry.target, { y:12, opacity:.82, duration:.7, ease:'power3.out',
+              clearProps:'transform,opacity' });
+          }
+        }),{threshold:.2});
+        for (const plate of plates) if(!seen.has(plate))observer.observe(plate);
+      };
+      start();
+      document.addEventListener('portfolio-theme-change',start);
+      return () => { if(observer)observer.disconnect();document.removeEventListener('portfolio-theme-change',start); };
+    });
+
     if (hero && object) media.add('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)', () => {
       let bounds = null;
       const x = gsap.quickTo(object,'x',{duration:.45,ease:'power3.out'});

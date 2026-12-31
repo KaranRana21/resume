@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-theme="atlas">
+<html lang="en" data-theme="orbit">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Karan Rana | Software Engineer · Full-Stack, Applied AI &amp; DevOps</title>
   <meta name="description" content="Karan Rana — software engineer working across full-stack applications, applied AI, DevOps, Linux infrastructure and technical delivery. Explore engineering projects, experience and source code.">
-  <meta name="theme-color" content="#11161b">
+  <meta name="theme-color" content="#080b18">
   <link rel="canonical" href="https://www.karanrana.co.in/">
   <meta property="og:title" content="Karan Rana — From code to production">
   <meta property="og:description" content="Software engineering, full-stack systems, applied AI, Linux and DevOps. Real work. Verifiable engineering evidence.">
@@ -24,6 +24,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Karan Rana","jobTitle":"Software Engineer","url":"https://www.karanrana.co.in/","sameAs":["https://github.com/KaranRana21","https://www.linkedin.com/in/karanrana7"]}</script>
   <script src="app.js" defer></script>
   <script src="motion.js" type="module"></script>
+  <script src="orbit-controller.js" type="module"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -33,7 +34,7 @@
       <nav aria-label="Main navigation">
         <a href="#work">Work</a><a href="#applications">Web apps</a><a href="#experience">Experience</a><a href="#about">Skills</a>
       </nav>
-      <div class="header-actions"><select class="theme-select" aria-label="Design theme" hidden><option value="atlas">Atlas</option><option value="editorial">Light</option><option value="dark">Dark</option></select><a class="button small header-contact" href="#contact">Contact <span class="arrow" aria-hidden="true"></span></a></div>
+      <div class="header-actions"><select class="theme-select" aria-label="Design theme" hidden><option value="orbit">Orbit</option><option value="atlas">Atlas</option><option value="editorial">Light</option><option value="dark">Dark</option></select><a class="button small header-contact" href="#contact">Contact <span class="arrow" aria-hidden="true"></span></a></div>
     </div>
   </header>
   <main id="main">
@@ -41,6 +42,7 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="square"></span> Software engineer <span class="separator">/</span> India</p>
         <h1 id="hero-title">Karan Rana<span class="accent">.</span></h1>
+        <div class="hero-narrative">
         <p class="hero-title">From code<br><span class="hero-italic">to production</span><span class="accent">.</span></p>
         <p class="hero-description">I build software across the full delivery lifecycle: customer-facing products, backend systems, applied AI, Linux infrastructure and DevOps.</p>
         <p class="hero-sub">Four years of professional engineering and technical delivery. Open to full-stack, applied AI, DevOps and forward deployed engineering roles.</p>
@@ -48,11 +50,25 @@
           <a class="button primary" href="#work">Explore work <span class="arrow down" aria-hidden="true"></span></a>
           <a class="button" href="https://github.com/KaranRana21">GitHub <span class="arrow" aria-hidden="true"></span></a>
         </div>
+        </div>
       </div>
       <div class="hero-visual" role="group" aria-label="Four stages of engineering delivery">
         <div class="panel-top"><span>ENGINEERING / DELIVERY</span><span class="panel-index">KR — 01</span></div>
+        <div class="orbit-instrument">
+          <div class="orbit-field" aria-hidden="true">
+            <picture class="orbit-poster"><source media="(max-width: 600px)" srcset="assets/orbit-poster-small.webp"><img src="assets/orbit-poster.webp" width="800" height="800" alt="" decoding="async" fetchpriority="low"></picture>
+            <canvas class="orbit-canvas" width="800" height="800" aria-hidden="true"></canvas>
+          </div>
+          <div class="orbit-utilities" data-design-control>
+            <button class="orbit-enable" type="button" hidden>Activate 3D</button>
+            <div class="orbit-controls" role="group" aria-label="Orbital sculpture controls" hidden>
+              <button class="orbit-rotate" type="button">Rotate view</button>
+              <button class="orbit-pause" type="button" aria-pressed="false">Pause motion</button>
+            </div>
+          </div>
+        </div>
         <div class="atlas-instrument" aria-hidden="true"><div class="atlas-object">
-<img class="atlas-svg" src="assets/atlas-stack.svg" width="532" height="606" alt="" decoding="async" fetchpriority="low">
+<img class="atlas-svg" src="assets/atlas-stack.svg" width="532" height="606" alt="" loading="lazy" decoding="async" fetchpriority="low">
         </div></div>
         <div class="diagram-hero">
           <div class="stage-line" aria-hidden="true"></div>

@@ -23,6 +23,8 @@ jobs:
           node --check app.js
           node --check motion.js
           node --check theme.js
+          node --check orbit-renderer.js
+          node --check orbit-controller.js
           node --check sculpture.js
       - name: Verify layout and browser workflows
         env:
