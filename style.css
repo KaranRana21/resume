@@ -156,3 +156,23 @@ details p{max-width:42rem;font-size:.88rem;color:var(--muted);padding-bottom:.7r
 .arrow::before{content:"";position:absolute;top:1px;right:1px;width:.45rem;height:.45rem;border:solid currentColor;border-width:1.5px 1.5px 0 0}
 .arrow::after{content:"";position:absolute;top:50%;left:0;width:100%;border-top:1.5px solid currentColor;transform:rotate(-45deg);transform-origin:center}
 .arrow.down{transform:rotate(90deg)}
+
+/* Dedicated application work, with two distinct engineering lanes. */
+.applications-section{padding-top:0}
+.application-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,4vw,3.5rem)}
+.application-lane{min-width:0;border-top:2px solid var(--accent)}
+.application-lane:nth-child(2){border-top-color:#90dad9}
+.lane-heading{padding:1.15rem 0 1.4rem}
+.lane-index{font:600 .72rem/1.5 var(--mono);color:var(--accent)}
+.application-lane:nth-child(2) .lane-index{color:#90dad9}
+.lane-heading h3{font-size:clamp(1.8rem,3vw,2.75rem);margin:.55rem 0 .6rem}
+.lane-heading p,.application p:not(.stack,.eyebrow){color:var(--muted);font-size:.94rem;line-height:1.65}
+.application{border-top:1px solid var(--line);padding:1.3rem 0;min-width:0}
+.application:last-child{border-bottom:1px solid var(--line)}
+.app-label{display:flex;align-items:center;gap:.4rem .65rem;flex-wrap:wrap}
+.application h4{margin:.68rem 0 .55rem;font-weight:800;font-size:clamp(1.38rem,2.4vw,2.1rem);letter-spacing:-.045em;line-height:1.16}
+.application .stack{margin-top:.72rem}
+.application .text-link{margin-top:.28rem}
+.application-note{display:flex;align-items:baseline;flex-wrap:wrap;gap:.35rem .9rem;margin-top:1rem;color:var(--muted);font-size:.9rem}
+.application-note a{color:var(--accent)}
+@media(max-width:700px){.application-lanes{grid-template-columns:minmax(0,1fr);gap:1.7rem}.header nav{gap:.35rem}.header nav a{font-size:.8rem}.application h4{font-size:1.6rem}}

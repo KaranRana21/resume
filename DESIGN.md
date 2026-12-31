@@ -15,3 +15,5 @@ The previous fixed sculpture overlapped desktop copy and took most of the first 
 
 ## Verification record
 Local Chromium browser acceptance: all 14 widths from 320–1920px passed zero horizontal overflow after fonts settled. Keyboard, touch, detail panels, filter reset, short landscape, 200% text-size reflow (390/768/1440), failed font, no-JS and reduced-motion passed. Graphics lab passed both WebGL and simulated unavailable-WebGL Canvas fallback, including rotate, disperse and reset. axe-core 4.10.3 WCAG 2A/2AA/2.1A/2.1AA audit returned zero automated violations on both pages at 390 and 1440px. This is not a full manual accessibility certification.
+
+The dedicated application showcase separates React/Next.js component and concept work from full-stack, server-backed sites. Cake Factory uses Node.js/Supabase (not Next.js); the Next.js portfolio concept links only to its public source, not the unapproved preview. No private repositories are linked.

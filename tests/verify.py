@@ -66,11 +66,12 @@ def run():
                 assert response.status == 200
                 assert page.locator("h1").count() == 1
                 assert page.locator(".feature").count() == 3
+                assert page.locator("#applications .application").count() == 4
                 check_layout(page)
                 for anchor in page.locator("a[href^='#']").all():
                     href = anchor.get_attribute("href")
                     assert page.locator(href).count() == 1, href
-                for section in ("#work", "#projects", "#experience", "#about", "#contact"):
+                for section in ("#work", "#applications", "#projects", "#experience", "#about", "#contact"):
                     page.locator(section).scroll_into_view_if_needed()
                     check_layout(page)
                 assert not errors, (width, errors)
@@ -95,18 +96,20 @@ def run():
             assert page.locator(".feature:visible").count() == 3
             assert page.locator("#filter-status").inner_text() == "2 projects shown"
             page.get_by_role("button", name="All", exact=True).click()
-            assert page.locator(".project:visible").count() == 9
+            assert page.locator(".project:visible").count() == 6
             page.locator(".feature summary").first.click()
             assert page.locator(".feature details").first.get_attribute("open") is not None
             assert page.locator("a[href^='mailto:']").count() == 1
-            print("PASS keyboard, filter, proof and contact")
+            assert page.get_by_role("link",name="Web apps").get_attribute("href")=="#applications"
+            assert page.locator("#applications .application:visible").count()==4
+            print("PASS keyboard, filter, proof, application showcase and contact")
             page.close()
             page=browser.new_page(viewport={"width":390,"height":844},has_touch=True,is_mobile=True,reduced_motion="reduce")
             page.goto(base,wait_until="networkidle")
             page.get_by_role("button",name="Commerce & CMS").tap()
             assert page.locator(".project:visible").count()==2
             page.get_by_role("button",name="All",exact=True).tap()
-            assert page.locator(".project:visible").count()==9
+            assert page.locator(".project:visible").count()==6
             check_layout(page)
             page.close()
             print("PASS touch filters")
@@ -131,7 +134,8 @@ def run():
             print("PASS failed font fallback")
             page=browser.new_page(viewport={"width":390,"height":844},java_script_enabled=False)
             page.goto(base,wait_until="networkidle")
-            assert page.locator(".project:visible").count()==9
+            assert page.locator(".project:visible").count()==6
+            assert page.locator("#applications .application:visible").count()==4
             assert page.locator(".feature:visible").count()==3
             assert not page.locator(".filters").is_visible()
             assert page.locator("a[href='lab.html']").is_visible()
