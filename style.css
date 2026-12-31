@@ -176,3 +176,11 @@ details p{max-width:42rem;font-size:.88rem;color:var(--muted);padding-bottom:.7r
 .application-note{display:flex;align-items:baseline;flex-wrap:wrap;gap:.35rem .9rem;margin-top:1rem;color:var(--muted);font-size:.9rem}
 .application-note a{color:var(--accent)}
 @media(max-width:700px){.application-lanes{grid-template-columns:minmax(0,1fr);gap:1.7rem}.header nav{gap:.35rem}.header nav a{font-size:.8rem}.application h4{font-size:1.6rem}}
+
+/* Appearance control lives on the same stable interface plane in both modes. */
+.header-actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;min-width:0}
+.theme-toggle{display:inline-flex;align-items:center;gap:.35rem;justify-content:center;min-height:44px;border:1px solid var(--line);background:transparent;padding:.45rem .65rem;font-size:.78rem;font-weight:750;color:var(--ink)}
+.theme-toggle:hover,.theme-toggle[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+.theme-symbol{display:inline-block;flex:none;width:.85rem;height:.85rem;border:1.5px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+@media(max-width:700px){.header-actions{gap:.25rem}.theme-toggle{padding:.35rem .45rem;font-size:.72rem}.theme-toggle .theme-symbol{width:.75rem;height:.75rem}.header nav{order:3}}
+@media(max-width:360px){.header-actions{gap:.2rem}.theme-toggle{padding:.35rem .38rem}.theme-toggle>span:last-child{display:none}.theme-toggle{min-width:44px}}

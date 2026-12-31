@@ -1,6 +1,6 @@
 # Karan Rana — engineering portfolio
 
-Personal portfolio at [www.karanrana.co.in](https://www.karanrana.co.in/). Static HTML/CSS, minimal JavaScript, optional self-hosted GSAP. Includes a separate WebGL graphics lab. See [DESIGN.md](DESIGN.md) for the design direction.
+Personal portfolio at [www.karanrana.co.in](https://www.karanrana.co.in/). Static HTML/CSS, minimal JavaScript, optional self-hosted GSAP. Default editorial appearance and original dark appearance selectable from the header. Includes a separate WebGL graphics lab. See [DESIGN.md](DESIGN.md) for the design direction.
 
 Local preview: `python3 -m http.server 8000`, then open the local server in a browser. No build step required.
 
@@ -14,4 +14,4 @@ python -m playwright install chromium
 python tests/verify.py
 ```
 
-Checks 14 viewport widths (320–1920 px, including breakpoint edges), keyboard/touch filters, detail disclosure, internal anchors, 200% text-size reflow, failed font fallback, no-JS navigation, reduced motion, short landscape and the graphics lab's interactive/Canvas fallback controls. Use `PORTFOLIO_URL` to test the deployed URL, or `PORTFOLIO_BROWSER` for an installed Chromium executable. The GitHub Actions workflow runs these checks and retains representative screenshots.
+Checks both appearance modes at 14 viewport widths (320–1920 px, including breakpoint edges), keyboard/touch filters, detail disclosure, theme persistence and storage fallback, internal anchors, 200% text-size reflow, failed font fallback, no-JS navigation, reduced motion, short landscape and the graphics lab's interactive/Canvas fallback controls. Use `PORTFOLIO_URL` to test the deployed URL, or `PORTFOLIO_BROWSER` for an installed Chromium executable. The GitHub Actions workflow runs these checks and retains representative screenshots.

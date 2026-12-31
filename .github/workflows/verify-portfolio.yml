@@ -22,6 +22,7 @@ jobs:
         run: |
           node --check app.js
           node --check motion.js
+          node --check theme.js
           node --check sculpture.js
       - name: Verify layout and browser workflows
         env:

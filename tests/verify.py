@@ -64,6 +64,7 @@ def run():
                 page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
                 response = page.goto(base, wait_until="networkidle")
                 assert response.status == 200
+                assert page.locator("html").get_attribute("data-theme") == "editorial"
                 assert page.locator("h1").count() == 1
                 assert page.locator(".feature").count() == 3
                 assert page.locator("#applications .application").count() == 4
@@ -81,8 +82,24 @@ def run():
                     page.screenshot(path=str(Path(shots) / f"full-{width}.png"),full_page=True)
                     page.locator("#work").scroll_into_view_if_needed()
                     page.screenshot(path=str(Path(shots) / f"work-{width}.png"))
+                # Confirm appearance changes never alter copy or proof destinations.
+                copy = page.locator("main").text_content()
+                links = page.locator("a[href]").evaluate_all("(elements)=>elements.map(e=>e.getAttribute('href'))")
+                toggle = page.get_by_role("button",name="Dark theme")
+                toggle.click()
+                assert page.locator("html").get_attribute("data-theme") == "dark"
+                assert toggle.get_attribute("aria-pressed") == "true"
+                assert page.locator("main").text_content() == copy
+                assert page.locator("a[href]").evaluate_all("(elements)=>elements.map(e=>e.getAttribute('href'))") == links
+                check_layout(page)
+                if shots and width in (390,1440):
+                    page.evaluate("scrollTo(0,0)")
+                    page.screenshot(path=str(Path(shots) / f"dark-{width}.png"))
+                toggle.click()
+                assert page.locator("html").get_attribute("data-theme") == "editorial"
+                assert not errors, (width, errors)
                 page.close()
-                print(f"PASS layout {width}px")
+                print(f"PASS both appearance layouts {width}px")
             page = browser.new_page(viewport={"width":1440,"height":900}, reduced_motion="reduce")
             page.goto(base, wait_until="networkidle")
             page.keyboard.press("Tab")
@@ -102,7 +119,17 @@ def run():
             assert page.locator("a[href^='mailto:']").count() == 1
             assert page.get_by_role("link",name="Web apps").get_attribute("href")=="#applications"
             assert page.locator("#applications .application:visible").count()==4
-            print("PASS keyboard, filter, proof, application showcase and contact")
+            toggle = page.get_by_role("button",name="Dark theme")
+            toggle.focus()
+            page.keyboard.press("Space")
+            assert page.locator("html").get_attribute("data-theme") == "dark"
+            page.reload(wait_until="networkidle")
+            assert page.locator("html").get_attribute("data-theme") == "dark"
+            assert page.get_by_role("button",name="Dark theme").get_attribute("aria-pressed") == "true"
+            page.get_by_role("button",name="Dark theme").click()
+            page.reload(wait_until="networkidle")
+            assert page.locator("html").get_attribute("data-theme") == "editorial"
+            print("PASS keyboard, filter, proof, application showcase, contact and persisted theme")
             page.close()
             page=browser.new_page(viewport={"width":390,"height":844},has_touch=True,is_mobile=True,reduced_motion="reduce")
             page.goto(base,wait_until="networkidle")
@@ -124,8 +151,18 @@ def run():
                 page.goto(base,wait_until="networkidle")
                 page.evaluate("document.documentElement.style.fontSize='200%'")
                 check_layout(page)
+                page.get_by_role("button",name="Dark theme").click()
+                check_layout(page)
                 page.close()
             print("PASS 200% text-size reflow")
+            page=browser.new_page(viewport={"width":390,"height":844},reduced_motion="reduce")
+            page.add_init_script("Object.defineProperty(window, 'localStorage', {get(){throw new Error('unavailable')}})")
+            page.goto(base,wait_until="networkidle")
+            assert page.locator("html").get_attribute("data-theme")=="editorial"
+            page.get_by_role("button",name="Dark theme").click()
+            assert page.locator("html").get_attribute("data-theme")=="dark"
+            page.close()
+            print("PASS theme with blocked storage")
             page=browser.new_page(viewport={"width":390,"height":844},reduced_motion="reduce")
             page.route("**/assets/manrope.woff2",lambda route:route.abort())
             page.goto(base,wait_until="networkidle")
@@ -138,6 +175,8 @@ def run():
             assert page.locator("#applications .application:visible").count()==4
             assert page.locator(".feature:visible").count()==3
             assert not page.locator(".filters").is_visible()
+            assert not page.locator(".theme-toggle").is_visible()
+            assert page.locator("html").get_attribute("data-theme")=="editorial"
             assert page.locator("a[href='lab.html']").is_visible()
             check_layout(page)
             page.goto(urljoin(base,"lab.html"),wait_until="networkidle")
