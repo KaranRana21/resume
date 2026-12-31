@@ -1,0 +1,26 @@
+.lab{padding-block:clamp(2.5rem,5vw,4rem)}
+.lab-intro{display:grid;gap:1rem;max-width:60rem;margin-bottom:1.6rem}
+.lab-intro h1{margin:0;font-size:clamp(2.6rem,6vw,5rem);overflow-wrap:break-word}
+.hero-stage{--field:#be8cff;border:1px solid var(--line);background:#100e1a}
+.lab-view{position:relative;isolation:isolate;min-height:360px;height:min(62vw,600px);background:radial-gradient(ellipse at 52% 46%,#3b245f,#151025 52%,transparent 76%);overflow:hidden}
+.hero-picture,.sculpture{position:absolute;inset:0;width:100%;height:100%}
+.hero-picture{pointer-events:none;display:grid;place-items:center}
+.hero-picture img{width:100%;height:100%;object-fit:contain}
+.sculpture{visibility:hidden}
+.hero-stage[data-live] .sculpture{visibility:visible;cursor:grab;touch-action:pan-y}
+.hero-stage[data-live] .sculpture:active{cursor:grabbing}
+.hero-stage[data-live] .hero-picture{visibility:hidden}
+.scene-field{position:absolute;inset:5% 3% 12%;display:grid;place-items:center;pointer-events:none;mask-image:radial-gradient(ellipse,black 31%,transparent 74%)}
+.scene-field::before{content:"";position:absolute;inset:0;opacity:.3;background:radial-gradient(circle,var(--field) 0 1px,transparent 1.25px) 0 0/24px 24px}
+.scene-field i{grid-area:1/1;width:89%;height:35%;border:1px solid var(--field);opacity:.4;border-radius:50%;transform:rotate(-21deg)}
+.scene-field i:nth-child(2){width:84%;height:49%;transform:rotate(29deg);opacity:.28}
+.scene-field i:nth-child(3){width:67%;height:74%;transform:rotate(35deg);opacity:.2}
+.hero-stage[data-dispersed] .scene-field i{opacity:.64}
+.scene-controls{padding:1rem;background:var(--panel);border-top:1px solid var(--line)}
+.sculpture-tools{display:flex;flex-wrap:wrap;gap:.5rem}
+.sculpture-tools button{min-height:44px;background:transparent;border:1px solid var(--line);padding:.55rem .85rem;font-size:.88rem}
+.sculpture-tools button:hover,.sculpture-tools button[aria-pressed=true]{background:var(--accent);color:var(--dark);border-color:var(--accent)}
+.scene-controls p{font-size:.88rem;color:var(--muted);margin-top:.65rem}
+.lab-description{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1.4rem;margin-top:1.6rem}
+.lab-description p:last-child{color:var(--muted);margin-top:.4rem;max-width:48rem}
+@media(max-width:700px){.lab-view{min-height:280px;height:78vw;max-height:430px}.lab-description{grid-template-columns:1fr}.lab .button{width:fit-content}.lab-intro .hero-description{font-size:.96rem}}

@@ -1,0 +1,35 @@
+name: Verify portfolio
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser test tools
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Check scripts
+        run: |
+          node --check app.js
+          node --check motion.js
+          node --check sculpture.js
+      - name: Verify layout and browser workflows
+        env:
+          PORTFOLIO_SCREENSHOTS: portfolio-screenshots
+        run: python tests/verify.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-screenshots
+          path: portfolio-screenshots/
+          if-no-files-found: ignore

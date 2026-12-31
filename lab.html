@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Graphics Lab | Karan Rana</title>
+  <meta name="description" content="Procedural mesh and WebGL graphics experiment by Karan Rana, with a Canvas 2D fallback and interactive controls.">
+  <meta name="theme-color" content="#111411">
+  <link rel="canonical" href="https://www.karanrana.co.in/lab.html">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lab.css">
+  <script src="sculpture.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="header wrap"><a href="/" class="brand"><span class="mark" aria-hidden="true">KR<span>.</span></span><span>Karan Rana</span></a><a class="button small" href="/#projects">Back to portfolio <span class="arrow" aria-hidden="true"></span></a></div></header>
+  <main id="main" class="wrap lab" data-scene="intro">
+    <div class="lab-intro">
+      <p class="eyebrow"><span class="accent">Graphics study</span> / Procedural geometry</p>
+      <h1>Mesh laboratory<span class="accent">.</span></h1>
+      <p class="hero-description">A real-time procedural sculpture made with JavaScript and WebGL, with an interactive Canvas 2D projection when WebGL is unavailable.</p>
+    </div>
+    <div class="hero-stage">
+      <div class="lab-view">
+        <div class="scene-field" aria-hidden="true"><i></i><i></i><i></i></div>
+        <picture class="hero-picture"><source media="(max-width:650px)" srcset="assets/hero-vermilion-small.webp"><img src="assets/hero-vermilion.webp" alt="Abstract loop sculpture, still-image fallback" width="1440" height="960" fetchpriority="high"></picture>
+        <canvas class="sculpture" aria-hidden="true"></canvas>
+      </div>
+      <div class="scene-controls">
+        <div class="sculpture-tools" role="group" aria-label="Sculpture controls" hidden>
+          <button class="sculpture-turn" type="button">Rotate</button>
+          <button class="sculpture-mesh" type="button" aria-pressed="false">X-ray</button>
+          <button class="sculpture-fragment" type="button" aria-pressed="false">Disperse</button>
+          <button class="sculpture-reset" type="button">Reset view</button>
+        </div>
+        <p>When interactive mode is available, drag the mesh or use the controls. Otherwise, the still artwork remains visible.</p>
+      </div>
+    </div>
+    <div class="lab-description"><div><p class="eyebrow">Implementation</p><p>Procedural vertices, shape interpolation, shader lighting and wireframe rendering. Rotation, fragmentation and reset work with native controls; reduced motion makes transitions immediate. The rendering experiment is isolated from portfolio navigation.</p></div><a class="button" href="https://github.com/KaranRana21/resume/blob/main/sculpture.js">Read renderer source <span class="arrow" aria-hidden="true"></span></a></div>
+  </main>
+</body>
+</html>

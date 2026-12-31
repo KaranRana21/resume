@@ -1,7 +1,17 @@
-# Karan Rana portfolio
+# Karan Rana — engineering portfolio
 
-Personal portfolio for [karanrana.co.in](https://karanrana.co.in/). Built with HTML, CSS, JavaScript, and GSAP.
+Personal portfolio at [www.karanrana.co.in](https://www.karanrana.co.in/). Static HTML/CSS, minimal JavaScript, optional self-hosted GSAP. Includes a separate WebGL graphics lab. See [DESIGN.md](DESIGN.md) for the design direction.
 
-Serve the repository root with a static HTTP server. No build step or package installation required. For a local preview, run `python3 -m http.server 8000` and open `http://localhost:8000/`.
+Local preview: `python3 -m http.server 8000`, then open the local server in a browser. No build step required.
 
-See [DESIGN.md](DESIGN.md) for the visual direction and motion design.
+Production is deployed through the existing Git-connected Vercel project. Content links to publicly inspectable project evidence; personal prototypes are not represented as production deployments.
+
+## Reproduce browser checks
+
+```sh
+python -m pip install playwright==1.62.0
+python -m playwright install chromium
+python tests/verify.py
+```
+
+Checks 14 viewport widths (320–1920 px, including breakpoint edges), keyboard/touch filters, detail disclosure, internal anchors, 200% text-size reflow, failed font fallback, no-JS navigation, reduced motion, short landscape and the graphics lab's interactive/Canvas fallback controls. Use `PORTFOLIO_URL` to test the deployed URL, or `PORTFOLIO_BROWSER` for an installed Chromium executable. The GitHub Actions workflow runs these checks and retains representative screenshots.

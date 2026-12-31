@@ -44,11 +44,11 @@ function startSculpture() {
   function syncChapter() {
     scrollFrame = 0;
     const readingLine = scrollY + innerHeight * 0.38;
-    const last = poses.length - 1;
+    const last = Math.min(poses.length, chapters.length) - 1;
     let index = 0;
     while (index < last && readingLine >= boundaries[index + 1]) index++;
     const next = Math.min(last, index + 1);
-    const span = boundaries[next] - boundaries[index];
+    const span = next === index ? 0 : boundaries[next] - boundaries[index];
     const progress = preference.matches || span <= 0 ? 0 :
       Math.max(0, Math.min(1, (readingLine - boundaries[index]) / span));
     const blend = progress * progress * (3 - 2 * progress);
@@ -136,6 +136,12 @@ function startSculpture() {
   reset.addEventListener('click', () => {
     dragPitch = 0;
     dragYaw = 0;
+    targetSeparation = 0;
+    xray = projected;
+    meshToggle.setAttribute('aria-pressed', String(xray));
+    disperse.setAttribute('aria-pressed', 'false');
+    disperse.textContent = 'Disperse';
+    stage.removeAttribute('data-dispersed');
     syncChapter();
   });
   canvas.addEventListener('pointerdown', (event) => {
